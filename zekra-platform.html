@@ -1,0 +1,670 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ذاكرة - منصة المذاكرة الذكية</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;900&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --primary: #7C3AED;
+    --primary-light: #8B5CF6;
+    --accent: #38BDF8;
+    --accent2: #34D399;
+    --bg: #0A0A14;
+    --bg2: #0F0F1E;
+    --bg3: #141428;
+    --card: rgba(255,255,255,0.04);
+    --card-border: rgba(255,255,255,0.08);
+    --text: #F1F5F9;
+    --text-muted: #94A3B8;
+    --text-dim: #64748B;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Cairo', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    overflow-x: hidden;
+    line-height: 1.6;
+  }
+
+  /* ===== NAV ===== */
+  nav {
+    position: fixed; top: 0; right: 0; left: 0; z-index: 100;
+    padding: 1rem 2rem;
+    display: flex; align-items: center; justify-content: space-between;
+    background: rgba(10,10,20,0.8);
+    backdrop-filter: blur(20px);
+    border-bottom: 1px solid var(--card-border);
+  }
+  .nav-logo {
+    font-size: 1.5rem; font-weight: 900;
+    background: linear-gradient(135deg, #8B5CF6, #38BDF8);
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+  .nav-links { display: flex; gap: 2rem; list-style: none; }
+  .nav-links a { color: var(--text-muted); text-decoration: none; font-size: 0.9rem; transition: color 0.2s; }
+  .nav-links a:hover { color: var(--text); }
+  .nav-cta {
+    padding: 0.5rem 1.5rem; border-radius: 50px;
+    background: linear-gradient(135deg, var(--primary), #4F46E5);
+    color: white; text-decoration: none; font-size: 0.9rem; font-weight: 600;
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+  .nav-cta:hover { transform: translateY(-1px); box-shadow: 0 8px 25px rgba(124,58,237,0.4); }
+
+  /* ===== HERO ===== */
+  .hero {
+    min-height: 100vh;
+    display: flex; align-items: center; justify-content: center;
+    text-align: center;
+    padding: 6rem 2rem 4rem;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero-bg {
+    position: absolute; inset: 0;
+    background:
+      radial-gradient(ellipse 80% 60% at 50% -10%, rgba(124,58,237,0.3) 0%, transparent 70%),
+      radial-gradient(ellipse 40% 40% at 80% 80%, rgba(56,189,248,0.15) 0%, transparent 60%),
+      radial-gradient(ellipse 40% 40% at 20% 60%, rgba(52,211,153,0.1) 0%, transparent 60%);
+  }
+  .hero-grid {
+    position: absolute; inset: 0; opacity: 0.04;
+    background-image: linear-gradient(rgba(255,255,255,0.5) 1px, transparent 1px),
+                      linear-gradient(90deg, rgba(255,255,255,0.5) 1px, transparent 1px);
+    background-size: 50px 50px;
+  }
+  .hero-content { position: relative; max-width: 750px; }
+  .hero-badge {
+    display: inline-flex; align-items: center; gap: 0.5rem;
+    padding: 0.4rem 1rem; border-radius: 50px;
+    background: rgba(124,58,237,0.15);
+    border: 1px solid rgba(124,58,237,0.3);
+    color: var(--primary-light); font-size: 0.85rem; font-weight: 600;
+    margin-bottom: 1.5rem;
+    animation: fadeInDown 0.6s ease both;
+  }
+  .hero-badge-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--accent2); animation: pulse 2s infinite; }
+  @keyframes pulse { 0%,100%{opacity:1}50%{opacity:0.4} }
+
+  .hero h1 {
+    font-size: clamp(2.5rem, 6vw, 4.5rem); font-weight: 900; line-height: 1.15;
+    margin-bottom: 1.5rem;
+    animation: fadeInUp 0.7s ease 0.1s both;
+  }
+  .hero h1 .gradient-text {
+    background: linear-gradient(135deg, #A78BFA, #38BDF8, #34D399);
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+  }
+  .hero p {
+    font-size: 1.1rem; color: var(--text-muted); max-width: 550px; margin: 0 auto 2.5rem;
+    animation: fadeInUp 0.7s ease 0.2s both;
+  }
+  .hero-actions {
+    display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap;
+    animation: fadeInUp 0.7s ease 0.3s both;
+  }
+  .btn-primary {
+    padding: 0.85rem 2rem; border-radius: 50px;
+    background: linear-gradient(135deg, var(--primary), #4F46E5);
+    color: white; text-decoration: none; font-size: 1rem; font-weight: 700;
+    transition: transform 0.2s, box-shadow 0.2s;
+    border: none; cursor: pointer;
+  }
+  .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 12px 35px rgba(124,58,237,0.45); }
+  .btn-ghost {
+    padding: 0.85rem 2rem; border-radius: 50px;
+    background: transparent; border: 1px solid var(--card-border);
+    color: var(--text); text-decoration: none; font-size: 1rem; font-weight: 600;
+    transition: background 0.2s, border-color 0.2s;
+  }
+  .btn-ghost:hover { background: var(--card); border-color: rgba(255,255,255,0.2); }
+
+  .hero-stats {
+    display: flex; justify-content: center; gap: 3rem; margin-top: 4rem;
+    animation: fadeInUp 0.7s ease 0.4s both;
+  }
+  .stat { text-align: center; }
+  .stat-num { font-size: 1.8rem; font-weight: 900; color: var(--text); }
+  .stat-label { font-size: 0.8rem; color: var(--text-dim); }
+
+  /* ===== SECTION COMMON ===== */
+  section { padding: 5rem 2rem; }
+  .container { max-width: 1100px; margin: 0 auto; }
+  .section-header { text-align: center; margin-bottom: 3.5rem; }
+  .section-tag {
+    display: inline-block; padding: 0.3rem 1rem; border-radius: 50px;
+    background: rgba(124,58,237,0.12); border: 1px solid rgba(124,58,237,0.25);
+    color: var(--primary-light); font-size: 0.8rem; font-weight: 600; margin-bottom: 1rem;
+  }
+  .section-header h2 { font-size: clamp(1.8rem, 4vw, 2.8rem); font-weight: 900; margin-bottom: 0.75rem; }
+  .section-header p { color: var(--text-muted); font-size: 1rem; max-width: 500px; margin: 0 auto; }
+
+  /* ===== FEATURES ===== */
+  .features { background: var(--bg2); }
+  .features-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1.5rem;
+  }
+  .feature-card {
+    padding: 1.75rem; border-radius: 16px;
+    background: var(--card); border: 1px solid var(--card-border);
+    transition: transform 0.2s, border-color 0.2s, box-shadow 0.2s;
+  }
+  .feature-card:hover {
+    transform: translateY(-4px); border-color: rgba(124,58,237,0.3);
+    box-shadow: 0 20px 50px rgba(0,0,0,0.3);
+  }
+  .feature-icon {
+    width: 52px; height: 52px; border-radius: 14px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.5rem; margin-bottom: 1.25rem;
+  }
+  .feature-card h3 { font-size: 1.1rem; font-weight: 700; margin-bottom: 0.5rem; }
+  .feature-card p { font-size: 0.88rem; color: var(--text-muted); line-height: 1.7; }
+  .feature-tag {
+    display: inline-block; margin-top: 1rem; padding: 0.2rem 0.6rem; border-radius: 6px;
+    font-size: 0.72rem; font-weight: 700;
+  }
+
+  /* ===== DASHBOARD MOCKUP ===== */
+  .dashboard-section { background: var(--bg); }
+  .dashboard-shell {
+    border-radius: 20px; overflow: hidden;
+    border: 1px solid var(--card-border);
+    box-shadow: 0 40px 100px rgba(0,0,0,0.6);
+    background: var(--bg3);
+    display: grid; grid-template-columns: 220px 1fr 300px; min-height: 560px;
+  }
+
+  /* sidebar */
+  .db-sidebar {
+    background: rgba(0,0,0,0.3); border-left: 1px solid var(--card-border);
+    padding: 1.5rem;
+  }
+  .db-logo { font-size: 1.2rem; font-weight: 900; margin-bottom: 2rem;
+    background: linear-gradient(135deg, #8B5CF6, #38BDF8);
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+  }
+  .db-nav-item {
+    display: flex; align-items: center; gap: 0.6rem;
+    padding: 0.6rem 0.75rem; border-radius: 10px; font-size: 0.85rem;
+    color: var(--text-muted); cursor: pointer; margin-bottom: 0.25rem;
+    transition: all 0.15s;
+  }
+  .db-nav-item.active { background: rgba(124,58,237,0.2); color: var(--primary-light); }
+  .db-nav-item:hover:not(.active) { background: rgba(255,255,255,0.04); color: var(--text); }
+  .db-nav-icon { font-size: 1rem; }
+  .db-divider { height: 1px; background: var(--card-border); margin: 1rem 0; }
+  .db-streak {
+    margin-top: auto; padding: 0.85rem; border-radius: 12px;
+    background: linear-gradient(135deg, rgba(124,58,237,0.2), rgba(56,189,248,0.1));
+    border: 1px solid rgba(124,58,237,0.2); text-align: center; margin-top: 2rem;
+  }
+  .db-streak-num { font-size: 1.6rem; font-weight: 900; color: #FBBF24; }
+  .db-streak-label { font-size: 0.72rem; color: var(--text-muted); }
+
+  /* main */
+  .db-main { padding: 1.5rem; }
+  .db-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 1.5rem; }
+  .db-greeting h3 { font-size: 1rem; font-weight: 700; }
+  .db-greeting p { font-size: 0.78rem; color: var(--text-muted); }
+  .db-date { font-size: 0.75rem; color: var(--text-dim); }
+
+  .db-stats-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.75rem; margin-bottom: 1.25rem; }
+  .db-stat-card {
+    padding: 0.85rem; border-radius: 12px;
+    background: var(--card); border: 1px solid var(--card-border);
+  }
+  .db-stat-card .label { font-size: 0.7rem; color: var(--text-dim); margin-bottom: 0.3rem; }
+  .db-stat-card .value { font-size: 1.3rem; font-weight: 900; }
+  .db-stat-card .sub { font-size: 0.68rem; color: var(--text-muted); }
+
+  .db-plan-label { font-size: 0.8rem; font-weight: 700; margin-bottom: 0.75rem; color: var(--text-muted); }
+  .db-plan-item {
+    display: flex; align-items: center; gap: 0.75rem;
+    padding: 0.6rem 0.85rem; border-radius: 10px; margin-bottom: 0.4rem;
+    background: var(--card); border: 1px solid var(--card-border); font-size: 0.82rem;
+  }
+  .db-plan-item.done { opacity: 0.5; }
+  .db-plan-item.done .plan-title { text-decoration: line-through; }
+  .db-plan-check { width: 18px; height: 18px; border-radius: 50%; flex-shrink: 0; display:flex;align-items:center;justify-content:center;font-size:0.65rem; }
+  .db-plan-check.done-c { background: var(--accent2); color: #000; }
+  .db-plan-check.todo-c { border: 2px solid var(--card-border); }
+  .db-plan-check.active-c { background: var(--primary); color:#fff; animation: pulse 1.5s infinite; }
+  .plan-title { flex: 1; }
+  .plan-time { font-size: 0.7rem; color: var(--text-dim); }
+
+  /* right panel - AI chat */
+  .db-chat { border-right: 1px solid var(--card-border); padding: 1.25rem; display: flex; flex-direction: column; }
+  .db-chat-header { font-size: 0.85rem; font-weight: 700; margin-bottom: 1rem; display: flex; align-items: center; gap: 0.5rem; }
+  .ai-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--accent2); animation: pulse 2s infinite; }
+  .chat-msg { padding: 0.65rem 0.85rem; border-radius: 12px; font-size: 0.78rem; line-height: 1.6; margin-bottom: 0.5rem; max-width: 90%; }
+  .chat-msg.ai { background: rgba(124,58,237,0.15); border: 1px solid rgba(124,58,237,0.2); color: var(--text); }
+  .chat-msg.user { background: rgba(56,189,248,0.1); border: 1px solid rgba(56,189,248,0.2); margin-right: auto; margin-left: 0; color: var(--text-muted); }
+  .chat-input-area { margin-top: auto; display: flex; gap: 0.5rem; }
+  .chat-input {
+    flex: 1; padding: 0.5rem 0.85rem; border-radius: 50px;
+    background: var(--card); border: 1px solid var(--card-border);
+    color: var(--text-muted); font-family: 'Cairo', sans-serif; font-size: 0.78rem;
+    outline: none;
+  }
+  .chat-send {
+    width: 32px; height: 32px; border-radius: 50%;
+    background: linear-gradient(135deg, var(--primary), #4F46E5);
+    border: none; color: white; cursor: pointer; display: flex; align-items: center; justify-content: center; font-size: 0.75rem;
+  }
+
+  /* flashcard widget */
+  .db-flashcard {
+    margin-top: 1rem; padding: 1rem; border-radius: 12px;
+    background: linear-gradient(135deg, rgba(124,58,237,0.15), rgba(56,189,248,0.08));
+    border: 1px solid rgba(124,58,237,0.25);
+  }
+  .db-flashcard-label { font-size: 0.72rem; color: var(--primary-light); font-weight: 700; margin-bottom: 0.6rem; }
+  .db-flashcard-q { font-size: 0.82rem; font-weight: 600; margin-bottom: 0.5rem; }
+  .db-flashcard-hint { font-size: 0.72rem; color: var(--text-muted); }
+  .fc-actions { display: flex; gap: 0.5rem; margin-top: 0.75rem; }
+  .fc-btn { flex: 1; padding: 0.35rem; border-radius: 8px; border: none; font-family: 'Cairo',sans-serif; font-size: 0.72rem; font-weight: 700; cursor: pointer; }
+  .fc-easy { background: rgba(52,211,153,0.2); color: var(--accent2); }
+  .fc-hard { background: rgba(251,146,60,0.2); color: #FB923C; }
+  .fc-again { background: rgba(248,113,113,0.2); color: #F87171; }
+
+  /* ===== HOW IT WORKS ===== */
+  .how { background: var(--bg2); }
+  .steps-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 2rem; }
+  .step {
+    text-align: center; padding: 2rem;
+    border-radius: 16px; background: var(--card); border: 1px solid var(--card-border);
+    position: relative;
+  }
+  .step-num {
+    width: 48px; height: 48px; border-radius: 50%;
+    background: linear-gradient(135deg, var(--primary), #4F46E5);
+    color: white; font-size: 1.3rem; font-weight: 900;
+    display: flex; align-items: center; justify-content: center;
+    margin: 0 auto 1.25rem;
+  }
+  .step h3 { font-size: 1.05rem; font-weight: 700; margin-bottom: 0.5rem; }
+  .step p { font-size: 0.85rem; color: var(--text-muted); }
+
+  /* ===== CTA ===== */
+  .cta-section {
+    text-align: center; padding: 6rem 2rem;
+    background: radial-gradient(ellipse 80% 60% at 50% 50%, rgba(124,58,237,0.2) 0%, transparent 70%);
+  }
+  .cta-section h2 { font-size: clamp(2rem, 5vw, 3.5rem); font-weight: 900; margin-bottom: 1rem; }
+  .cta-section p { color: var(--text-muted); font-size: 1rem; margin-bottom: 2rem; }
+
+  /* ===== COMPARISON ===== */
+  .compare { background: var(--bg); }
+  .compare-table { border-radius: 16px; overflow: hidden; border: 1px solid var(--card-border); }
+  .compare-row {
+    display: grid; grid-template-columns: 1fr repeat(4, 120px);
+    border-bottom: 1px solid var(--card-border);
+  }
+  .compare-row:last-child { border-bottom: none; }
+  .compare-cell {
+    padding: 0.9rem 1.25rem; font-size: 0.85rem;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .compare-cell:first-child { justify-content: flex-end; font-weight: 600; }
+  .compare-row.header { background: rgba(124,58,237,0.1); }
+  .compare-row.header .compare-cell { font-weight: 700; font-size: 0.8rem; color: var(--text-muted); }
+  .compare-row.header .compare-cell.highlight { color: var(--primary-light); }
+  .compare-row.zekra { background: rgba(124,58,237,0.05); }
+  .check { color: var(--accent2); font-size: 1rem; }
+  .cross { color: var(--text-dim); font-size: 0.9rem; }
+  .partial { color: #FBBF24; font-size: 0.8rem; }
+
+  /* ===== FOOTER ===== */
+  footer {
+    padding: 2rem; text-align: center;
+    border-top: 1px solid var(--card-border);
+    color: var(--text-dim); font-size: 0.82rem;
+  }
+
+  /* ===== ANIMATIONS ===== */
+  @keyframes fadeInDown {
+    from { opacity: 0; transform: translateY(-15px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes fadeInUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* ===== PROGRESS RING ===== */
+  .progress-rings { display: flex; gap: 0.75rem; margin-bottom: 1rem; }
+  .ring-wrap { text-align: center; }
+  .ring-label { font-size: 0.65rem; color: var(--text-dim); margin-top: 0.3rem; }
+  svg.ring { transform: rotate(-90deg); }
+  .ring-bg { fill: none; stroke: rgba(255,255,255,0.06); stroke-width: 4; }
+  .ring-fill { fill: none; stroke-width: 4; stroke-linecap: round; }
+  .ring-text { font-size: 8px; font-family: 'Cairo',sans-serif; font-weight: 700; fill: var(--text); transform: rotate(90deg); transform-origin: center; }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">ذاكرة</div>
+  <ul class="nav-links">
+    <li><a href="#features">المميزات</a></li>
+    <li><a href="#dashboard">لوحة التحكم</a></li>
+    <li><a href="#how">كيف تعمل</a></li>
+    <li><a href="#compare">مقارنة</a></li>
+  </ul>
+  <a href="#cta" class="nav-cta">ابدأ مجاناً</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-grid"></div>
+  <div class="hero-content">
+    <div class="hero-badge">
+      <span class="hero-badge-dot"></span>
+      مدعومة بالذكاء الاصطناعي · الجيل القادم من المذاكرة
+    </div>
+    <h1>
+      مش بس كورسات —<br>
+      <span class="gradient-text">الذكاء الاصطناعي يذاكر معاك</span>
+    </h1>
+    <p>منصة تحوّل أي محتوى إلى جلسة مذاكرة تفاعلية. بطاقات ذكية، اختبارات تكيفية، وخطة شخصية كاملة.</p>
+    <div class="hero-actions">
+      <a href="#" class="btn-primary">🚀 ابدأ مجاناً الآن</a>
+      <a href="#dashboard" class="btn-ghost">شوف كيف تشتغل</a>
+    </div>
+    <div class="hero-stats">
+      <div class="stat"><div class="stat-num">+40%</div><div class="stat-label">تحسّن في الاحتفاظ بالمعلومات</div></div>
+      <div class="stat"><div class="stat-num">3×</div><div class="stat-label">أسرع في المراجعة</div></div>
+      <div class="stat"><div class="stat-num">12k+</div><div class="stat-label">طالب نشط</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- FEATURES -->
+<section class="features" id="features">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-tag">المميزات الأساسية</span>
+      <h2>كل أدوات المذاكرة في مكان واحد</h2>
+      <p>منصة متكاملة تغطي كل مراحل الدراسة من الفهم للمراجعة للاختبار</p>
+    </div>
+    <div class="features-grid">
+
+      <div class="feature-card">
+        <div class="feature-icon" style="background:rgba(124,58,237,0.15)">🤖</div>
+        <h3>المحاضر الذكي</h3>
+        <p>حمّل ملفاتك وسلايدزك، والـ AI يتعلّمها ويجاوب على أي سؤال بناءً على محتواها مباشرةً.</p>
+        <span class="feature-tag" style="background:rgba(124,58,237,0.15);color:#A78BFA">متاح الآن</span>
+      </div>
+
+      <div class="feature-card">
+        <div class="feature-icon" style="background:rgba(56,189,248,0.12)">🃏</div>
+        <h3>بطاقات التكرار المتباعد</h3>
+        <p>الـ AI يولّد بطاقات ذكية من المحتوى تلقائياً بنظام Spaced Repetition يحدد توقيت المراجعة بالظبط.</p>
+        <span class="feature-tag" style="background:rgba(56,189,248,0.12);color:#38BDF8">متاح الآن</span>
+      </div>
+
+      <div class="feature-card">
+        <div class="feature-icon" style="background:rgba(52,211,153,0.12)">📅</div>
+        <h3>خطة المذاكرة الشخصية</h3>
+        <p>حدّد تاريخ امتحانك والمواد، وذاكرة تبني جدول يومي محسوب بناءً على مستواك ووقتك المتاح.</p>
+        <span class="feature-tag" style="background:rgba(52,211,153,0.12);color:#34D399">متاح الآن</span>
+      </div>
+
+      <div class="feature-card">
+        <div class="feature-icon" style="background:rgba(251,146,60,0.12)">🎯</div>
+        <h3>الاختبارات التكيفية</h3>
+        <p>أسئلة تتغير صعوبتها بناءً على أداءك — لو ضعيف في موضوع بيركّز عليه أكتر تلقائياً.</p>
+        <span class="feature-tag" style="background:rgba(251,146,60,0.12);color:#FB923C">قريباً</span>
+      </div>
+
+      <div class="feature-card">
+        <div class="feature-icon" style="background:rgba(248,113,113,0.12)">📊</div>
+        <h3>تحليل الأداء العميق</h3>
+        <p>مش بس نسبة — تعرف بالظبط فين نقاط ضعفك في أي مفهوم وإيه اللي محتاج تركّز عليه النهارده.</p>
+        <span class="feature-tag" style="background:rgba(248,113,113,0.12);color:#F87171">متاح الآن</span>
+      </div>
+
+      <div class="feature-card">
+        <div class="feature-icon" style="background:rgba(167,139,250,0.12)">🧠</div>
+        <h3>ملخصات وخرائط ذهنية</h3>
+        <p>الـ AI يولّد ملخصات ذكية وخرائط ذهنية من أي محتوى تحمّله لتساعدك على رؤية الصورة الكاملة.</p>
+        <span class="feature-tag" style="background:rgba(167,139,250,0.12);color:#A78BFA">قريباً</span>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- DASHBOARD MOCKUP -->
+<section class="dashboard-section" id="dashboard">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-tag">لوحة التحكم</span>
+      <h2>كل شيء في نظرة واحدة</h2>
+      <p>واجهة مصممة لتبقى في التدفق وتذاكر أكتر وتتشتت أقل</p>
+    </div>
+
+    <div class="dashboard-shell">
+      <!-- Sidebar -->
+      <div class="db-sidebar">
+        <div class="db-logo">ذاكرة ✦</div>
+        <div class="db-nav-item active"><span class="db-nav-icon">🏠</span> الرئيسية</div>
+        <div class="db-nav-item"><span class="db-nav-icon">🃏</span> بطاقاتي</div>
+        <div class="db-nav-item"><span class="db-nav-icon">📁</span> المواد</div>
+        <div class="db-nav-item"><span class="db-nav-icon">🎯</span> الاختبارات</div>
+        <div class="db-nav-item"><span class="db-nav-icon">📊</span> تقاريري</div>
+        <div class="db-divider"></div>
+        <div class="db-nav-item"><span class="db-nav-icon">⚙️</span> الإعدادات</div>
+        <div class="db-streak">
+          <div class="db-streak-num">🔥 14</div>
+          <div class="db-streak-label">يوم متواصل</div>
+        </div>
+      </div>
+
+      <!-- Main Content -->
+      <div class="db-main">
+        <div class="db-header">
+          <div class="db-greeting">
+            <h3>صباح الخير، أحمد 👋</h3>
+            <p>عندك 23 بطاقة محتاجة مراجعة النهارده</p>
+          </div>
+          <div class="db-date">الجمعة، 13 يونيو 2026</div>
+        </div>
+
+        <div class="db-stats-row">
+          <div class="db-stat-card">
+            <div class="label">بطاقات النهارده</div>
+            <div class="value" style="color:#38BDF8">23</div>
+            <div class="sub">↓ 5 من امبارح</div>
+          </div>
+          <div class="db-stat-card">
+            <div class="label">هدف الأسبوع</div>
+            <div class="value" style="color:#34D399">78%</div>
+            <div class="sub">39/50 دقيقة</div>
+          </div>
+          <div class="db-stat-card">
+            <div class="label">درجة التحكم</div>
+            <div class="value" style="color:#A78BFA">64%</div>
+            <div class="sub">↑ 8% هذا الأسبوع</div>
+          </div>
+        </div>
+
+        <div class="db-plan-label">📋 خطة اليوم</div>
+        <div class="db-plan-item done">
+          <div class="db-plan-check done-c">✓</div>
+          <span class="plan-title">مراجعة الفصل 3 — شبكات الحاسوب</span>
+          <span class="plan-time">20 دق</span>
+        </div>
+        <div class="db-plan-item done">
+          <div class="db-plan-check done-c">✓</div>
+          <span class="plan-title">بطاقات OSI Model</span>
+          <span class="plan-time">15 دق</span>
+        </div>
+        <div class="db-plan-item" style="border-color:rgba(124,58,237,0.3)">
+          <div class="db-plan-check active-c">▶</div>
+          <span class="plan-title" style="color:var(--text)"><strong>اختبار: TCP/IP Protocols</strong></span>
+          <span class="plan-time" style="color:var(--primary-light)">الآن</span>
+        </div>
+        <div class="db-plan-item">
+          <div class="db-plan-check todo-c"></div>
+          <span class="plan-title">ملخص الفصل 4</span>
+          <span class="plan-time">25 دق</span>
+        </div>
+
+        <div class="db-flashcard">
+          <div class="db-flashcard-label">🃏 بطاقة سريعة</div>
+          <div class="db-flashcard-q">ما الفرق بين TCP و UDP؟</div>
+          <div class="db-flashcard-hint">اضغط لإظهار الإجابة · من مادة: شبكات الحاسوب</div>
+          <div class="fc-actions">
+            <button class="fc-btn fc-easy">سهلة 😊</button>
+            <button class="fc-btn fc-hard">صعبة 🤔</button>
+            <button class="fc-btn fc-again">مجدداً 🔄</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- AI Chat -->
+      <div class="db-chat">
+        <div class="db-chat-header">
+          <span class="ai-dot"></span>
+          المحاضر الذكي
+        </div>
+        <div class="chat-msg ai">أهلاً أحمد! أنا جاهز أساعدك في مادة الشبكات النهارده. عندك أسئلة؟ 🎓</div>
+        <div class="chat-msg user">اشرح لي الفرق بين TCP و UDP بمثال بسيط</div>
+        <div class="chat-msg ai">
+          <strong>TCP</strong> زي تسليم طرد مع توقيع — مضمون يوصل وبالترتيب.<br><br>
+          <strong>UDP</strong> زي إذاعة راديو — بيبعت بسرعة لكن مش مضمون يوصل.<br><br>
+          استخدم TCP في المواقع والإيميل، و UDP في الألعاب والفيديو المباشر. ✅
+        </div>
+        <div class="chat-msg user">وإيه هو الـ handshake بتاع TCP؟</div>
+        <div class="chat-msg ai">هو الـ 3-way handshake:<br>
+          1️⃣ Client بيبعت SYN<br>
+          2️⃣ Server بيرد SYN-ACK<br>
+          3️⃣ Client بيأكد ACK<br>
+          وبكده الاتصال اتأسس! 🤝
+        </div>
+        <div class="chat-input-area">
+          <input class="chat-input" placeholder="اسأل عن أي حاجة في مادتك..." />
+          <button class="chat-send">↑</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section class="how" id="how">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-tag">كيف تبدأ</span>
+      <h2>3 خطوات وانت شغّال</h2>
+      <p>مش محتاج تعمل حاجة معقدة، بس حمّل وابدأ</p>
+    </div>
+    <div class="steps-grid">
+      <div class="step">
+        <div class="step-num">1</div>
+        <h3>حمّل محتواك</h3>
+        <p>PDF، سلايدز، ملاحظات، حتى صور — الـ AI يقرأها ويفهمها.</p>
+      </div>
+      <div class="step">
+        <div class="step-num">2</div>
+        <h3>حدّد هدفك</h3>
+        <p>امتحان قادم؟ شهادة مهنية؟ تعلّم هواية؟ ذاكرة تبني خطة مناسبة.</p>
+      </div>
+      <div class="step">
+        <div class="step-num">3</div>
+        <h3>اذاكر واتتبع</h3>
+        <p>بطاقات، اختبارات، محادثات مع الـ AI — كل شيء مبني على محتواك أنت.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- COMPARISON -->
+<section class="compare" id="compare">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-tag">المقارنة</span>
+      <h2>ليه ذاكرة مختلفة؟</h2>
+      <p>مش منصة كورسات ولا مجرد أداة — منظومة مذاكرة متكاملة</p>
+    </div>
+    <div class="compare-table">
+      <div class="compare-row header">
+        <div class="compare-cell">الميزة</div>
+        <div class="compare-cell highlight">ذاكرة</div>
+        <div class="compare-cell">Coursera</div>
+        <div class="compare-cell">Anki</div>
+        <div class="compare-cell">ChatGPT</div>
+      </div>
+      <div class="compare-row zekra">
+        <div class="compare-cell">محتوى شخصي (ملفاتك)</div>
+        <div class="compare-cell"><span class="check">✓</span></div>
+        <div class="compare-cell"><span class="cross">✗</span></div>
+        <div class="compare-cell"><span class="partial">جزئياً</span></div>
+        <div class="compare-cell"><span class="check">✓</span></div>
+      </div>
+      <div class="compare-row">
+        <div class="compare-cell">Spaced Repetition ذكي</div>
+        <div class="compare-cell"><span class="check">✓</span></div>
+        <div class="compare-cell"><span class="cross">✗</span></div>
+        <div class="compare-cell"><span class="check">✓</span></div>
+        <div class="compare-cell"><span class="cross">✗</span></div>
+      </div>
+      <div class="compare-row zekra">
+        <div class="compare-cell">خطة مذاكرة شخصية</div>
+        <div class="compare-cell"><span class="check">✓</span></div>
+        <div class="compare-cell"><span class="partial">جزئياً</span></div>
+        <div class="compare-cell"><span class="cross">✗</span></div>
+        <div class="compare-cell"><span class="cross">✗</span></div>
+      </div>
+      <div class="compare-row">
+        <div class="compare-cell">اختبارات تكيفية</div>
+        <div class="compare-cell"><span class="check">✓</span></div>
+        <div class="compare-cell"><span class="partial">جزئياً</span></div>
+        <div class="compare-cell"><span class="cross">✗</span></div>
+        <div class="compare-cell"><span class="cross">✗</span></div>
+      </div>
+      <div class="compare-row zekra">
+        <div class="compare-cell">تتبع التقدم العميق</div>
+        <div class="compare-cell"><span class="check">✓</span></div>
+        <div class="compare-cell"><span class="check">✓</span></div>
+        <div class="compare-cell"><span class="partial">جزئياً</span></div>
+        <div class="compare-cell"><span class="cross">✗</span></div>
+      </div>
+      <div class="compare-row">
+        <div class="compare-cell">محاضر AI على محتواك</div>
+        <div class="compare-cell"><span class="check">✓</span></div>
+        <div class="compare-cell"><span class="cross">✗</span></div>
+        <div class="compare-cell"><span class="cross">✗</span></div>
+        <div class="compare-cell"><span class="partial">جزئياً</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-section" id="cta">
+  <div class="container">
+    <h2>جاهز تغيّر طريقة مذاكرتك؟</h2>
+    <p>انضم لأكثر من 12,000 طالب ومحترف بيستخدموا ذاكرة كل يوم</p>
+    <a href="#" class="btn-primary" style="font-size:1.1rem;padding:1rem 2.5rem">🚀 ابدأ مجاناً — بدون بطاقة ائتمان</a>
+  </div>
+</section>
+
+<footer>
+  <p>© 2026 ذاكرة · منصة المذاكرة الذكية · صُنعت بـ 🧠 و ❤️ للطلاب العرب</p>
+</footer>
+
+</body>
+</html>
