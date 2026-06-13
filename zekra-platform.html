@@ -1,17 +1,14 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl">
+<html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>ذاكرة | Zekra — منصة المذاكرة الذكية</title>
+<title>4B Academy — Study Smarter with AI</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
 <style>
 
-/* ============================================================
-   RESET & BASE
-   ============================================================ */
 *, *::before, *::after {
   box-sizing: border-box;
   margin: 0;
@@ -42,14 +39,13 @@
   --radius-lg:      24px;
   --radius-full:    9999px;
   --blur:           blur(20px);
-
   --transition:     all 0.25s ease;
 }
 
 html { scroll-behavior: smooth; }
 
 body {
-  font-family: 'Cairo', sans-serif;
+  font-family: 'Inter', sans-serif;
   background: var(--bg);
   color: var(--text);
   overflow-x: hidden;
@@ -91,7 +87,8 @@ img { display: block; max-width: 100%; }
   font-size: 0.82rem;
   font-weight: 600;
   margin-bottom: 1rem;
-  letter-spacing: 0.02em;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
 }
 
 .section-header {
@@ -119,7 +116,7 @@ img { display: block; max-width: 100%; }
   border-radius: var(--radius-full);
   background: linear-gradient(135deg, var(--primary), var(--secondary));
   color: #fff;
-  font-family: 'Cairo', sans-serif;
+  font-family: 'Inter', sans-serif;
   font-size: 1rem;
   font-weight: 700;
   border: none;
@@ -148,7 +145,7 @@ img { display: block; max-width: 100%; }
   background: transparent;
   border: 1px solid var(--border-strong);
   color: var(--text);
-  font-family: 'Cairo', sans-serif;
+  font-family: 'Inter', sans-serif;
   font-size: 1rem;
   font-weight: 600;
   cursor: pointer;
@@ -167,56 +164,38 @@ img { display: block; max-width: 100%; }
   33%      { transform: translateY(-30px) scale(1.04); }
   66%      { transform: translateY(15px) scale(0.97); }
 }
-
 @keyframes fadeInUp {
   from { opacity: 0; transform: translateY(28px); }
   to   { opacity: 1; transform: translateY(0); }
 }
-
 @keyframes fadeInDown {
   from { opacity: 0; transform: translateY(-20px); }
   to   { opacity: 1; transform: translateY(0); }
 }
-
 @keyframes fadeInLeft {
-  from { opacity: 0; transform: translateX(28px); }
+  from { opacity: 0; transform: translateX(-28px); }
   to   { opacity: 1; transform: translateX(0); }
 }
-
 @keyframes glowPulse {
   0%,100% { box-shadow: 0 0 20px var(--primary-glow); }
   50%      { box-shadow: 0 0 50px var(--primary-glow), 0 0 80px rgba(108,53,222,0.2); }
 }
-
 @keyframes float {
   0%,100% { transform: translateY(0); }
   50%      { transform: translateY(-10px); }
 }
-
 @keyframes shimmer {
   0%   { background-position: 0% 50%; }
   50%  { background-position: 100% 50%; }
   100% { background-position: 0% 50%; }
 }
-
 @keyframes pulseRing {
   0%,100% { opacity: 1; }
   50%      { opacity: 0.45; }
 }
-
-@keyframes rotateSlow {
-  from { transform: rotate(0deg); }
-  to   { transform: rotate(360deg); }
-}
-
 @keyframes badgeFloat {
   0%,100% { transform: translateY(0) rotate(-2deg); }
   50%      { transform: translateY(-8px) rotate(1deg); }
-}
-
-@keyframes spin {
-  from { transform: rotate(-90deg) rotate(0deg); }
-  to   { transform: rotate(-90deg) rotate(360deg); }
 }
 
 /* ============================================================
@@ -226,7 +205,7 @@ img { display: block; max-width: 100%; }
   position: fixed;
   top: 0; right: 0; left: 0;
   z-index: 1000;
-  padding: 0 1.5rem;
+  padding: 0 2rem;
   height: 68px;
   display: flex;
   align-items: center;
@@ -242,8 +221,9 @@ img { display: block; max-width: 100%; }
   display: flex;
   align-items: center;
   gap: 0.65rem;
-  font-size: 1.45rem;
+  font-size: 1.3rem;
   font-weight: 900;
+  letter-spacing: -0.02em;
 }
 .nav-logo-text {
   background: linear-gradient(135deg, #A78BFA, #38BDF8);
@@ -266,7 +246,7 @@ img { display: block; max-width: 100%; }
   border-radius: var(--radius-full);
   font-size: 0.92rem;
   color: var(--text-muted);
-  font-weight: 600;
+  font-weight: 500;
   transition: var(--transition);
 }
 .nav-links a:hover {
@@ -321,7 +301,6 @@ img { display: block; max-width: 100%; }
   overflow: hidden;
 }
 
-/* Animated background blobs */
 .hero-blob {
   position: absolute;
   border-radius: 50%;
@@ -331,25 +310,24 @@ img { display: block; max-width: 100%; }
 .hero-blob-1 {
   width: 600px; height: 600px;
   background: radial-gradient(circle, rgba(108,53,222,0.35) 0%, transparent 70%);
-  top: -100px; right: -150px;
+  top: -100px; left: -150px;
   animation: blobFloat 9s ease-in-out infinite;
 }
 .hero-blob-2 {
   width: 450px; height: 450px;
   background: radial-gradient(circle, rgba(79,70,229,0.25) 0%, transparent 70%);
-  bottom: -80px; left: -100px;
+  bottom: -80px; right: -100px;
   animation: blobFloat 12s ease-in-out infinite reverse;
   animation-delay: -4s;
 }
 .hero-blob-3 {
   width: 280px; height: 280px;
   background: radial-gradient(circle, rgba(56,189,248,0.18) 0%, transparent 70%);
-  top: 40%; left: 30%;
+  top: 40%; right: 30%;
   animation: blobFloat 7s ease-in-out infinite;
   animation-delay: -2s;
 }
 
-/* Grid overlay */
 .hero-grid {
   position: absolute;
   inset: 0;
@@ -361,11 +339,10 @@ img { display: block; max-width: 100%; }
   pointer-events: none;
 }
 
-/* Sparkle pseudo-elements */
 .hero::before {
   content: '✦';
   position: absolute;
-  top: 18%; right: 12%;
+  top: 18%; left: 8%;
   font-size: 1.5rem;
   color: rgba(167,139,250,0.5);
   animation: float 4s ease-in-out infinite;
@@ -373,7 +350,7 @@ img { display: block; max-width: 100%; }
 .hero::after {
   content: '✦';
   position: absolute;
-  bottom: 22%; left: 10%;
+  bottom: 22%; right: 10%;
   font-size: 1rem;
   color: rgba(56,189,248,0.4);
   animation: float 5.5s ease-in-out infinite reverse;
@@ -416,9 +393,10 @@ img { display: block; max-width: 100%; }
 .hero h1 {
   font-size: clamp(2.6rem, 5vw, 4.2rem);
   font-weight: 900;
-  line-height: 1.18;
+  line-height: 1.15;
   margin-bottom: 1.4rem;
   color: var(--text);
+  letter-spacing: -0.03em;
 }
 
 .hero-sub {
@@ -441,15 +419,13 @@ img { display: block; max-width: 100%; }
   gap: 1.8rem;
   flex-wrap: wrap;
 }
-.hero-stat {
-  display: flex;
-  flex-direction: column;
-}
+.hero-stat { display: flex; flex-direction: column; }
 .hero-stat-num {
   font-size: 1.6rem;
   font-weight: 900;
   color: var(--text);
   line-height: 1;
+  letter-spacing: -0.02em;
 }
 .hero-stat-label {
   font-size: 0.78rem;
@@ -457,7 +433,6 @@ img { display: block; max-width: 100%; }
   margin-top: 0.2rem;
 }
 
-/* Hero visual — floating card side */
 .hero-visual {
   position: relative;
   animation: fadeInLeft 0.9s ease 0.3s both;
@@ -488,6 +463,8 @@ img { display: block; max-width: 100%; }
   display: flex;
   align-items: center;
   gap: 0.4rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
 }
 .hc-dot {
   width: 6px; height: 6px;
@@ -532,7 +509,7 @@ img { display: block; max-width: 100%; }
   padding: 0.55rem;
   border-radius: 10px;
   border: none;
-  font-family: 'Cairo', sans-serif;
+  font-family: 'Inter', sans-serif;
   font-size: 0.82rem;
   font-weight: 700;
   cursor: pointer;
@@ -561,7 +538,6 @@ img { display: block; max-width: 100%; }
   color: var(--text-dim);
 }
 
-/* Floating stat badges on hero visual */
 .hero-badge-float {
   position: absolute;
   background: rgba(15,10,30,0.85);
@@ -577,26 +553,25 @@ img { display: block; max-width: 100%; }
 }
 .hbf-1 {
   top: -1.2rem;
-  left: -1.5rem;
+  right: -1.5rem;
   animation: badgeFloat 5s ease-in-out infinite;
   color: #FBBF24;
 }
 .hbf-2 {
   bottom: 1rem;
-  left: -2rem;
+  right: -2rem;
   animation: badgeFloat 6s ease-in-out infinite;
   animation-delay: -2s;
   color: var(--accent);
 }
 .hbf-3 {
   bottom: -1rem;
-  right: -1rem;
+  left: -1rem;
   animation: badgeFloat 4.5s ease-in-out infinite reverse;
   animation-delay: -1s;
   color: var(--accent2);
 }
 
-/* Sparkle decorations near card */
 .hero-sparkle {
   position: absolute;
   color: rgba(167,139,250,0.6);
@@ -604,9 +579,9 @@ img { display: block; max-width: 100%; }
   animation: float 3.5s ease-in-out infinite;
   pointer-events: none;
 }
-.hs-1 { top: -2rem; right: 1rem; animation-delay: 0s; }
-.hs-2 { bottom: 2rem; right: -1.5rem; animation-delay: -1.5s; font-size: 0.85rem; }
-.hs-3 { top: 40%; left: -2.5rem; animation-delay: -3s; font-size: 0.7rem; color: rgba(56,189,248,0.5); }
+.hs-1 { top: -2rem; left: 1rem; animation-delay: 0s; }
+.hs-2 { bottom: 2rem; left: -1.5rem; animation-delay: -1.5s; font-size: 0.85rem; }
+.hs-3 { top: 40%; right: -2.5rem; animation-delay: -3s; font-size: 0.7rem; color: rgba(56,189,248,0.5); }
 
 /* ============================================================
    FEATURES SECTION
@@ -667,7 +642,6 @@ img { display: block; max-width: 100%; }
   justify-content: center;
   font-size: 1.6rem;
   margin-bottom: 1.3rem;
-  position: relative;
 }
 
 .feature-card h3 {
@@ -682,7 +656,6 @@ img { display: block; max-width: 100%; }
   line-height: 1.75;
 }
 
-/* icon bg variants */
 .fi-purple { background: rgba(108,53,222,0.18); }
 .fi-blue   { background: rgba(56,189,248,0.15); }
 .fi-green  { background: rgba(52,211,153,0.15); }
@@ -707,7 +680,6 @@ img { display: block; max-width: 100%; }
   background: linear-gradient(90deg, transparent, var(--secondary), transparent);
 }
 
-/* Browser chrome wrapper */
 .browser-wrapper {
   border-radius: 20px;
   overflow: hidden;
@@ -728,15 +700,8 @@ img { display: block; max-width: 100%; }
   gap: 1rem;
   border-bottom: 1px solid rgba(255,255,255,0.07);
 }
-.browser-dots {
-  display: flex;
-  gap: 7px;
-  align-items: center;
-}
-.browser-dot {
-  width: 13px; height: 13px;
-  border-radius: 50%;
-}
+.browser-dots { display: flex; gap: 7px; align-items: center; }
+.browser-dot { width: 13px; height: 13px; border-radius: 50%; }
 .bd-red    { background: #FF5F57; }
 .bd-yellow { background: #FEBC2E; }
 .bd-green  { background: #28C840; }
@@ -762,7 +727,6 @@ img { display: block; max-width: 100%; }
   flex-shrink: 0;
 }
 
-/* App layout inside browser */
 .app-shell {
   display: grid;
   grid-template-columns: 220px 1fr 280px;
@@ -774,17 +738,17 @@ img { display: block; max-width: 100%; }
 /* Sidebar */
 .db-sidebar {
   background: rgba(0,0,0,0.35);
-  border-left: 1px solid var(--border);
+  border-right: 1px solid var(--border);
   padding: 1.5rem 1rem;
   display: flex;
   flex-direction: column;
-  gap: 0;
 }
 .db-logo {
-  font-size: 1.2rem;
+  font-size: 1.1rem;
   font-weight: 900;
   margin-bottom: 1.8rem;
   padding: 0 0.5rem;
+  letter-spacing: -0.02em;
   background: linear-gradient(135deg, #A78BFA, #38BDF8);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
@@ -803,7 +767,7 @@ img { display: block; max-width: 100%; }
   padding: 0.58rem 0.75rem;
   border-radius: 10px;
   font-size: 0.84rem;
-  font-weight: 600;
+  font-weight: 500;
   color: var(--text-muted);
   cursor: pointer;
   transition: var(--transition);
@@ -880,7 +844,6 @@ img { display: block; max-width: 100%; }
   border-radius: var(--radius-full);
 }
 
-/* Stats row */
 .db-stats-grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
@@ -897,17 +860,17 @@ img { display: block; max-width: 100%; }
   color: var(--text-dim);
   margin-bottom: 0.3rem;
   font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
 }
 .db-stat-value {
   font-size: 1.4rem;
   font-weight: 900;
   line-height: 1;
   margin-bottom: 0.2rem;
+  letter-spacing: -0.02em;
 }
-.db-stat-sub {
-  font-size: 0.66rem;
-  color: var(--text-muted);
-}
+.db-stat-sub { font-size: 0.66rem; color: var(--text-muted); }
 .db-stat-bar {
   height: 3px;
   background: rgba(255,255,255,0.07);
@@ -922,7 +885,6 @@ img { display: block; max-width: 100%; }
   width: 78%;
 }
 
-/* Timeline */
 .db-section-label {
   font-size: 0.78rem;
   font-weight: 700;
@@ -931,12 +893,10 @@ img { display: block; max-width: 100%; }
   display: flex;
   align-items: center;
   gap: 0.4rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
 }
-.timeline {
-  display: flex;
-  flex-direction: column;
-  gap: 0.4rem;
-}
+.timeline { display: flex; flex-direction: column; gap: 0.4rem; }
 .timeline-item {
   display: flex;
   align-items: center;
@@ -965,7 +925,7 @@ img { display: block; max-width: 100%; }
 .tl-icon.done-ic  { background: rgba(52,211,153,0.25); color: var(--accent2); font-size: 0.8rem; }
 .tl-icon.active-ic{ background: rgba(56,189,248,0.25); color: var(--accent); font-size: 0.8rem; animation: pulseRing 1.5s infinite; }
 .tl-icon.todo-ic  { border: 2px solid var(--border); background: transparent; }
-.tl-time { font-size: 0.67rem; color: var(--text-dim); flex-shrink: 0; width: 38px; }
+.tl-time { font-size: 0.67rem; color: var(--text-dim); flex-shrink: 0; width: 42px; }
 .tl-title { flex: 1; font-weight: 600; color: var(--text); }
 .tl-badge {
   font-size: 0.62rem;
@@ -973,11 +933,12 @@ img { display: block; max-width: 100%; }
   padding: 0.15rem 0.55rem;
   border-radius: var(--radius-full);
   flex-shrink: 0;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
 }
 .badge-done   { background: rgba(52,211,153,0.2); color: var(--accent2); }
 .badge-active { background: rgba(56,189,248,0.2); color: var(--accent); }
 
-/* Flashcard widget */
 .flashcard-widget {
   background: linear-gradient(135deg, rgba(108,53,222,0.12), rgba(79,70,229,0.08));
   border: 1px solid rgba(108,53,222,0.3);
@@ -997,6 +958,8 @@ img { display: block; max-width: 100%; }
   display: flex;
   align-items: center;
   gap: 0.3rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
 }
 .fw-count {
   font-size: 0.67rem;
@@ -1005,12 +968,7 @@ img { display: block; max-width: 100%; }
   padding: 0.15rem 0.55rem;
   border-radius: var(--radius-full);
 }
-.fw-question {
-  font-size: 0.88rem;
-  font-weight: 700;
-  color: var(--text);
-  margin-bottom: 0.5rem;
-}
+.fw-question { font-size: 0.88rem; font-weight: 700; color: var(--text); margin-bottom: 0.5rem; }
 .fw-answer {
   font-size: 1rem;
   font-weight: 900;
@@ -1020,16 +978,12 @@ img { display: block; max-width: 100%; }
   margin-bottom: 0.75rem;
 }
 .fw-hint { font-size: 0.68rem; color: var(--text-dim); margin-bottom: 0.85rem; }
-.fw-actions {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 0.5rem;
-}
+.fw-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 0.5rem; }
 .fw-btn {
   padding: 0.42rem;
   border-radius: 8px;
   border: none;
-  font-family: 'Cairo', sans-serif;
+  font-family: 'Inter', sans-serif;
   font-size: 0.75rem;
   font-weight: 700;
   cursor: pointer;
@@ -1037,10 +991,7 @@ img { display: block; max-width: 100%; }
 }
 .fw-yes  { background: rgba(52,211,153,0.2); color: var(--accent2); }
 .fw-no   { background: rgba(248,113,113,0.2); color: #F87171; }
-.fw-yes:hover { background: rgba(52,211,153,0.3); }
-.fw-no:hover  { background: rgba(248,113,113,0.3); }
 
-/* Progress rings panel (inside main, below timeline) */
 .progress-rings-row {
   display: flex;
   gap: 1rem;
@@ -1056,11 +1007,13 @@ img { display: block; max-width: 100%; }
   color: var(--text-muted);
   margin-top: 0.35rem;
   font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
 }
 
 /* Right panel — AI Chat */
 .db-chat {
-  border-right: 1px solid var(--border);
+  border-left: 1px solid var(--border);
   display: flex;
   flex-direction: column;
   background: rgba(0,0,0,0.2);
@@ -1074,9 +1027,7 @@ img { display: block; max-width: 100%; }
   gap: 0.65rem;
   background: rgba(0,0,0,0.25);
 }
-.chat-header-icon {
-  font-size: 1.1rem;
-}
+.chat-header-icon { font-size: 1.1rem; }
 .chat-header-info { flex: 1; }
 .chat-header-title { font-size: 0.85rem; font-weight: 700; }
 .chat-header-status {
@@ -1136,7 +1087,7 @@ img { display: block; max-width: 100%; }
   border-radius: var(--radius-full);
   padding: 0.45rem 1rem;
   color: var(--text-muted);
-  font-family: 'Cairo', sans-serif;
+  font-family: 'Inter', sans-serif;
   font-size: 0.77rem;
   outline: none;
   transition: border-color 0.2s;
@@ -1231,17 +1182,43 @@ img { display: block; max-width: 100%; }
   text-align: center;
   padding: 0 0.5rem;
   flex-shrink: 0;
-  position: relative;
 }
-.step-arrow::before {
-  content: '';
-  position: absolute;
-  top: 50%;
-  right: 0; left: 0;
-  height: 1px;
-  background: linear-gradient(90deg, transparent, rgba(108,53,222,0.3), transparent);
-  transform: translateY(-50%);
+
+/* ============================================================
+   COMPARISON TABLE
+   ============================================================ */
+.compare-section {
+  padding: 100px 1.5rem;
+  background: var(--bg);
 }
+.compare-table {
+  border-radius: 16px;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  max-width: 860px;
+  margin: 0 auto;
+}
+.compare-row {
+  display: grid;
+  grid-template-columns: 1fr repeat(4, 130px);
+  border-bottom: 1px solid var(--border);
+}
+.compare-row:last-child { border-bottom: none; }
+.compare-cell {
+  padding: 0.9rem 1.25rem;
+  font-size: 0.85rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.compare-cell:first-child { justify-content: flex-start; font-weight: 600; color: var(--text-muted); }
+.compare-row.header { background: rgba(108,53,222,0.1); }
+.compare-row.header .compare-cell { font-weight: 700; font-size: 0.8rem; color: var(--text-muted); }
+.compare-row.header .compare-cell.highlight { color: var(--primary-light); }
+.compare-row.us { background: rgba(108,53,222,0.05); }
+.check   { color: var(--accent2); font-size: 1rem; }
+.cross   { color: var(--text-dim); }
+.partial { color: #FBBF24; font-size: 0.8rem; }
 
 /* ============================================================
    CTA SECTION
@@ -1264,7 +1241,7 @@ img { display: block; max-width: 100%; }
 .cta-section::before {
   content: '✦';
   position: absolute;
-  top: 15%; right: 8%;
+  top: 15%; left: 8%;
   font-size: 2rem;
   color: rgba(167,139,250,0.25);
   animation: float 5s ease-in-out infinite;
@@ -1272,7 +1249,7 @@ img { display: block; max-width: 100%; }
 .cta-section::after {
   content: '✦';
   position: absolute;
-  bottom: 15%; left: 8%;
+  bottom: 15%; right: 8%;
   font-size: 1.2rem;
   color: rgba(56,189,248,0.25);
   animation: float 4s ease-in-out infinite reverse;
@@ -1287,6 +1264,7 @@ img { display: block; max-width: 100%; }
   font-weight: 900;
   line-height: 1.2;
   margin-bottom: 1rem;
+  letter-spacing: -0.03em;
 }
 .cta-section .cta-sub {
   font-size: 1.05rem;
@@ -1305,7 +1283,7 @@ img { display: block; max-width: 100%; }
   border-radius: var(--radius-full);
   background: linear-gradient(135deg, var(--primary), var(--secondary));
   color: #fff;
-  font-family: 'Cairo', sans-serif;
+  font-family: 'Inter', sans-serif;
   font-weight: 700;
   border: none;
   cursor: pointer;
@@ -1314,15 +1292,13 @@ img { display: block; max-width: 100%; }
   display: inline-flex;
   align-items: center;
   gap: 0.5rem;
+  letter-spacing: -0.01em;
 }
 .cta-main-btn:hover {
   transform: translateY(-3px);
   box-shadow: 0 20px 50px var(--primary-glow);
 }
-.cta-fine {
-  font-size: 0.82rem;
-  color: var(--text-dim);
-}
+.cta-fine { font-size: 0.82rem; color: var(--text-dim); }
 
 /* ============================================================
    FOOTER
@@ -1340,10 +1316,10 @@ footer {
   gap: 3rem;
   margin-bottom: 3rem;
 }
-.footer-brand { }
 .footer-logo {
-  font-size: 1.5rem;
+  font-size: 1.4rem;
   font-weight: 900;
+  letter-spacing: -0.03em;
   background: linear-gradient(135deg, #A78BFA, #38BDF8);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
@@ -1355,13 +1331,9 @@ footer {
   font-size: 0.88rem;
   color: var(--text-muted);
   margin-bottom: 1.5rem;
-  font-style: italic;
   line-height: 1.6;
 }
-.footer-socials {
-  display: flex;
-  gap: 0.75rem;
-}
+.footer-socials { display: flex; gap: 0.75rem; }
 .social-link {
   width: 38px; height: 38px;
   border-radius: 10px;
@@ -1386,12 +1358,10 @@ footer {
   font-weight: 700;
   color: var(--text);
   margin-bottom: 1.2rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
 }
-.footer-links {
-  display: flex;
-  flex-direction: column;
-  gap: 0.7rem;
-}
+.footer-links { display: flex; flex-direction: column; gap: 0.7rem; }
 .footer-links a {
   font-size: 0.85rem;
   color: var(--text-muted);
@@ -1410,14 +1380,8 @@ footer {
   flex-wrap: wrap;
   gap: 1rem;
 }
-.footer-copy {
-  font-size: 0.82rem;
-  color: var(--text-dim);
-}
-.footer-bottom-links {
-  display: flex;
-  gap: 1.5rem;
-}
+.footer-copy { font-size: 0.82rem; color: var(--text-dim); }
+.footer-bottom-links { display: flex; gap: 1.5rem; }
 .footer-bottom-links a {
   font-size: 0.8rem;
   color: var(--text-dim);
@@ -1426,84 +1390,49 @@ footer {
 .footer-bottom-links a:hover { color: var(--text-muted); }
 
 /* ============================================================
-   RESPONSIVE — TABLET 1024px
+   RESPONSIVE
    ============================================================ */
 @media (max-width: 1024px) {
-  .hero-inner {
-    grid-template-columns: 1fr;
-    text-align: center;
-    gap: 3rem;
-  }
+  .hero-inner { grid-template-columns: 1fr; text-align: center; gap: 3rem; }
   .hero-sub { margin: 0 auto 2.5rem; }
   .hero-actions { justify-content: center; }
   .hero-stats-row { justify-content: center; }
-
   .features-grid { grid-template-columns: repeat(2, 1fr); }
-
   .app-shell { grid-template-columns: 180px 1fr 240px; }
-
   .footer-inner { grid-template-columns: 1fr 1fr; gap: 2rem; }
-
-  .steps-wrapper {
-    grid-template-columns: 1fr;
-    max-width: 480px;
-    gap: 1rem;
-  }
+  .steps-wrapper { grid-template-columns: 1fr; max-width: 480px; gap: 1rem; }
   .step-arrow { display: none; }
+  .compare-row { grid-template-columns: 1fr repeat(4, 90px); }
 }
 
-/* ============================================================
-   RESPONSIVE — MOBILE 768px
-   ============================================================ */
 @media (max-width: 768px) {
-  .nav-links,
-  .nav-cta { display: none; }
+  .nav-links, .nav-cta { display: none; }
   .nav-hamburger { display: flex; }
-
   .hero { padding: 6rem 1rem 4rem; }
   .hero h1 { font-size: 2.2rem; }
   .hero-badge-float { display: none; }
-
   .features-grid { grid-template-columns: 1fr; }
-
   .browser-wrapper { border-radius: 12px; }
-  .app-shell {
-    grid-template-columns: 1fr;
-    min-height: unset;
-  }
-  .db-sidebar {
-    display: none;
-  }
-  .db-chat {
-    border-right: none;
-    border-top: 1px solid var(--border);
-    min-height: 360px;
-  }
-
+  .app-shell { grid-template-columns: 1fr; min-height: unset; }
+  .db-sidebar { display: none; }
+  .db-chat { border-left: none; border-top: 1px solid var(--border); min-height: 360px; }
   .steps-wrapper { grid-template-columns: 1fr; gap: 1rem; }
-  .step-arrow { display: none; }
-
   .footer-inner { grid-template-columns: 1fr; gap: 2rem; }
   .footer-bottom { flex-direction: column; text-align: center; }
   .footer-bottom-links { justify-content: center; }
-
-  section { padding: 70px 1rem; }
-  .features-section,
-  .dashboard-section,
-  .how-section,
-  .cta-section { padding: 70px 1rem; }
+  .features-section, .dashboard-section, .how-section, .cta-section, .compare-section { padding: 70px 1rem; }
+  .compare-row { grid-template-columns: 1fr repeat(2, 80px); }
+  .compare-row .compare-cell:nth-child(3),
+  .compare-row .compare-cell:nth-child(5) { display: none; }
 }
 
 </style>
 </head>
 <body>
 
-<!-- ============================================================
-     NAVIGATION
-     ============================================================ -->
+<!-- NAV -->
 <nav class="nav" id="top">
   <a href="#" class="nav-logo">
-    <!-- Brain + Sparkle SVG icon -->
     <svg viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
       <defs>
         <linearGradient id="ng1" x1="0" y1="0" x2="40" y2="40" gradientUnits="userSpaceOnUse">
@@ -1520,117 +1449,104 @@ footer {
       <circle cx="8" cy="10" r="1" fill="#A78BFA" opacity="0.7"/>
       <circle cx="32" cy="30" r="0.8" fill="#34D399" opacity="0.8"/>
     </svg>
-    <span class="nav-logo-text">ذاكرة | Zekra</span>
+    <span class="nav-logo-text">4B Academy</span>
   </a>
 
   <ul class="nav-links">
-    <li><a href="#features">المميزات</a></li>
-    <li><a href="#how">كيف يعمل</a></li>
-    <li><a href="#dashboard">لوحة التحكم</a></li>
-    <li><a href="#cta">الأسعار</a></li>
+    <li><a href="#features">Features</a></li>
+    <li><a href="#how">How it works</a></li>
+    <li><a href="#dashboard">Dashboard</a></li>
+    <li><a href="#compare">Compare</a></li>
   </ul>
 
   <div class="nav-right">
-    <a href="#cta" class="nav-cta">ابدأ مجاناً</a>
-    <div class="nav-hamburger" role="button" aria-label="القائمة">
+    <a href="#cta" class="nav-cta">Start for Free</a>
+    <div class="nav-hamburger" role="button" aria-label="Menu">
       <span></span><span></span><span></span>
     </div>
   </div>
 </nav>
 
 
-<!-- ============================================================
-     HERO SECTION
-     ============================================================ -->
+<!-- HERO -->
 <section class="hero" id="hero">
-  <!-- Animated background blobs -->
   <div class="hero-blob hero-blob-1"></div>
   <div class="hero-blob hero-blob-2"></div>
   <div class="hero-blob hero-blob-3"></div>
-  <!-- Grid overlay -->
   <div class="hero-grid"></div>
 
   <div class="hero-inner">
-    <!-- Text side (RTL: right of screen) -->
     <div class="hero-text">
       <div class="hero-badge">
         <span class="hero-badge-dot"></span>
-        مدعومة بأحدث نماذج الذكاء الاصطناعي
+        Powered by the latest AI models
       </div>
 
       <h1>
-        ذاكِر بذكاء.<br>
-        <span class="gradient-text">تفوّق بثقة.</span>
+        Study smarter.<br>
+        <span class="gradient-text">Achieve more.</span>
       </h1>
 
       <p class="hero-sub">
-        منصة ذاكرة تستخدم الذكاء الاصطناعي لتخصيص رحلة تعلمك — من البطاقات الذكية إلى خطط المذاكرة والاختبارات التكيفية.
+        4B Academy uses AI to personalize your entire learning journey — from smart flashcards and adaptive quizzes to custom study plans built around your goals.
       </p>
 
       <div class="hero-actions">
-        <a href="#cta" class="btn-primary">ابدأ مجاناً ←</a>
-        <a href="#dashboard" class="btn-ghost">شاهد العرض ▸</a>
+        <a href="#cta" class="btn-primary">Get started free →</a>
+        <a href="#dashboard" class="btn-ghost">See it in action ▸</a>
       </div>
 
       <div class="hero-stats-row">
         <div class="hero-stat">
-          <span class="hero-stat-num">+10,000</span>
-          <span class="hero-stat-label">طالب نشط</span>
+          <span class="hero-stat-num">10,000+</span>
+          <span class="hero-stat-label">Active learners</span>
         </div>
         <div class="hero-stat">
           <span class="hero-stat-num">+40%</span>
-          <span class="hero-stat-label">تحسّن في الاحتفاظ</span>
+          <span class="hero-stat-label">Retention boost</span>
         </div>
         <div class="hero-stat">
           <span class="hero-stat-num">3×</span>
-          <span class="hero-stat-label">أسرع في المراجعة</span>
+          <span class="hero-stat-label">Faster review</span>
         </div>
       </div>
     </div>
 
-    <!-- Visual side (RTL: left of screen) -->
     <div class="hero-visual">
-      <!-- Floating sparkle decorations -->
       <span class="hero-sparkle hs-1">✦</span>
       <span class="hero-sparkle hs-2">✦</span>
       <span class="hero-sparkle hs-3">✦</span>
 
-      <!-- Floating stat badges -->
-      <div class="hero-badge-float hbf-1">🔥 14 يوم متواصل</div>
-      <div class="hero-badge-float hbf-2">🃏 23 بطاقة للمراجعة</div>
-      <div class="hero-badge-float hbf-3">🎯 78% هدف الأسبوع</div>
+      <div class="hero-badge-float hbf-1">🔥 14-day streak</div>
+      <div class="hero-badge-float hbf-2">🃏 23 cards due today</div>
+      <div class="hero-badge-float hbf-3">🎯 78% weekly goal</div>
 
-      <!-- Main glassmorphism flashcard -->
       <div class="hero-card-main">
         <div class="hc-header">
           <div class="hc-label">
             <span class="hc-dot"></span>
-            بطاقة مراجعة ذكية
+            Smart Flashcard
           </div>
-          <span class="hc-subject">الفيزياء · الفصل ٢</span>
+          <span class="hc-subject">Physics · Chapter 2</span>
         </div>
 
-        <div class="hc-question">ما هو قانون نيوتن الثاني؟</div>
-
+        <div class="hc-question">What is Newton's Second Law of Motion?</div>
         <div class="hc-divider"></div>
-
         <div class="hc-answer">F = ma</div>
 
-        <p style="font-size:0.78rem; color:var(--text-muted); margin-bottom:1rem; line-height:1.6;">
-          القوة تساوي الكتلة مضروبة في التسارع. القوة بالنيوتن، الكتلة بالكيلوغرام، التسارع بالمتر/ثانية².
+        <p style="font-size:0.78rem;color:var(--text-muted);margin-bottom:1rem;line-height:1.6;">
+          Force equals mass times acceleration. Force in Newtons, mass in kg, acceleration in m/s².
         </p>
 
         <div class="hc-actions">
-          <button class="hc-btn hc-btn-yes">أعرفها ✓</button>
-          <button class="hc-btn hc-btn-no">راجع مرة أخرى ↺</button>
+          <button class="hc-btn hc-btn-yes">Got it ✓</button>
+          <button class="hc-btn hc-btn-no">Review again ↺</button>
         </div>
 
-        <div class="hc-progress">
-          <div class="hc-progress-bar"></div>
-        </div>
+        <div class="hc-progress"><div class="hc-progress-bar"></div></div>
         <div class="hc-footer">
-          <span>البطاقة 12 من 20</span>
-          <span>دقيقتان متبقيتان</span>
+          <span>Card 12 of 20</span>
+          <span>2 min remaining</span>
         </div>
       </div>
     </div>
@@ -1638,71 +1554,51 @@ footer {
 </section>
 
 
-<!-- ============================================================
-     FEATURES SECTION
-     ============================================================ -->
+<!-- FEATURES -->
 <section class="features-section" id="features">
   <div class="container">
     <div class="section-header">
-      <span class="section-tag">المميزات الأساسية</span>
-      <h2>كل ما تحتاجه <span class="gradient-text">لتتفوق</span></h2>
-      <p>ستة أدوات مدعومة بالذكاء الاصطناعي صُممت خصيصاً للطالب العربي</p>
+      <span class="section-tag">Core Features</span>
+      <h2>Everything you need <span class="gradient-text">to excel</span></h2>
+      <p>Six AI-powered tools designed to cover every stage of your learning process</p>
     </div>
 
     <div class="features-grid">
 
-      <!-- Card 1: محاضر AI -->
       <div class="feature-card" style="animation-delay:0.05s">
-        <div class="feature-icon-wrap fi-purple">
-          <span>🤖</span>
-        </div>
-        <h3>محاضر AI</h3>
-        <p>تحدث مع مساعدك الذكي عن أي موضوع تدرسه واحصل على شرح فوري وتفاعلي يُبنى على محتواك الخاص.</p>
+        <div class="feature-icon-wrap fi-purple">🤖</div>
+        <h3>AI Study Tutor</h3>
+        <p>Upload your materials and chat with an AI tutor that knows your content inside out — instant explanations, always on point.</p>
       </div>
 
-      <!-- Card 2: بطاقات ذكية -->
       <div class="feature-card" style="animation-delay:0.1s">
-        <div class="feature-icon-wrap fi-blue">
-          <span>🃏</span>
-        </div>
-        <h3>بطاقات ذكية</h3>
-        <p>بطاقات مراجعة تُولَّد تلقائياً بتقنية التكرار المتباعد لترسيخ المعلومات وتقليل الوقت المطلوب للحفظ.</p>
+        <div class="feature-icon-wrap fi-blue">🃏</div>
+        <h3>Smart Flashcards</h3>
+        <p>Flashcards auto-generated from your content using spaced repetition — engineered to maximize retention and cut study time.</p>
       </div>
 
-      <!-- Card 3: خطة مذاكرة -->
       <div class="feature-card" style="animation-delay:0.15s">
-        <div class="feature-icon-wrap fi-green">
-          <span>📅</span>
-        </div>
-        <h3>خطة مذاكرة</h3>
-        <p>جدول مذاكرة مخصص يتكيف مع وقتك وأهدافك وأسلوب تعلمك — يتحدث يومياً بناءً على أدائك الفعلي.</p>
+        <div class="feature-icon-wrap fi-green">📅</div>
+        <h3>Personalized Study Plan</h3>
+        <p>Tell us your exam date and goals. We build a daily schedule that adapts to your pace, performance, and available time.</p>
       </div>
 
-      <!-- Card 4: اختبارات تكيفية -->
       <div class="feature-card" style="animation-delay:0.2s">
-        <div class="feature-icon-wrap fi-orange">
-          <span>⚡</span>
-        </div>
-        <h3>اختبارات تكيفية</h3>
-        <p>أسئلة تتكيف مع مستواك تلقائياً لضمان التحدي المناسب دائماً — لا تبسيط مخل ولا صعوبة مُحبِطة.</p>
+        <div class="feature-icon-wrap fi-orange">⚡</div>
+        <h3>Adaptive Quizzes</h3>
+        <p>Questions that adjust in real time to your level — always challenging enough to push you, never frustrating enough to stop you.</p>
       </div>
 
-      <!-- Card 5: تحليل الأداء -->
       <div class="feature-card" style="animation-delay:0.25s">
-        <div class="feature-icon-wrap fi-red">
-          <span>📊</span>
-        </div>
-        <h3>تحليل الأداء</h3>
-        <p>تتبع تقدمك بتحليلات تفصيلية ومرئية تُظهر نقاط قوتك وما تحتاج تطويره في كل مادة وكل موضوع.</p>
+        <div class="feature-icon-wrap fi-red">📊</div>
+        <h3>Performance Analytics</h3>
+        <p>Deep insights into exactly where you're strong and where you need work — by subject, topic, and concept level.</p>
       </div>
 
-      <!-- Card 6: رفع المحتوى -->
       <div class="feature-card" style="animation-delay:0.3s">
-        <div class="feature-icon-wrap fi-violet">
-          <span>📎</span>
-        </div>
-        <h3>رفع المحتوى</h3>
-        <p>ارفع ملفات PDF وملاحظاتك وسيحوّلها الذكاء الاصطناعي إلى مواد مراجعة تفاعلية جاهزة للاستخدام.</p>
+        <div class="feature-icon-wrap fi-violet">📎</div>
+        <h3>Content Upload</h3>
+        <p>Drop in PDFs, slides, notes, or images. Our AI reads and transforms them into interactive study materials instantly.</p>
       </div>
 
     </div>
@@ -1710,21 +1606,16 @@ footer {
 </section>
 
 
-<!-- ============================================================
-     DASHBOARD PREVIEW MOCKUP
-     ============================================================ -->
+<!-- DASHBOARD MOCKUP -->
 <section class="dashboard-section" id="dashboard">
   <div class="container">
     <div class="section-header">
-      <span class="section-tag">لوحة التحكم</span>
-      <h2>كل شيء في <span class="gradient-text">نظرة واحدة</span></h2>
-      <p>واجهة مصممة لتبقى في التدفق — تذاكر أكثر وتتشتت أقل</p>
+      <span class="section-tag">Dashboard</span>
+      <h2>Everything at <span class="gradient-text">a glance</span></h2>
+      <p>Built to keep you in flow — study more, get distracted less</p>
     </div>
 
-    <!-- Browser chrome wrapper -->
     <div class="browser-wrapper">
-
-      <!-- Browser top chrome bar -->
       <div class="browser-chrome">
         <div class="browser-dots">
           <div class="browser-dot bd-red"></div>
@@ -1733,278 +1624,234 @@ footer {
         </div>
         <div class="browser-url-bar">
           <div class="browser-url-icon"></div>
-          <span>app.zekra.io/dashboard</span>
+          <span>app.4bacademy.io/dashboard</span>
         </div>
         <div style="width:60px"></div>
       </div>
 
-      <!-- App Shell -->
       <div class="app-shell">
 
-        <!-- Left Sidebar -->
+        <!-- Sidebar -->
         <div class="db-sidebar">
-          <div class="db-logo">ذاكرة ✦</div>
+          <div class="db-logo">4B Academy ✦</div>
 
           <nav class="db-nav">
             <div class="db-nav-item active">
-              <span class="ni-icon">🏠</span>
-              لوحة التحكم
+              <span class="ni-icon">🏠</span> Dashboard
             </div>
             <div class="db-nav-item">
-              <span class="ni-icon">🤖</span>
-              المحاضر AI
+              <span class="ni-icon">🤖</span> AI Tutor
             </div>
             <div class="db-nav-item">
-              <span class="ni-icon">🃏</span>
-              البطاقات الذكية
+              <span class="ni-icon">🃏</span> Flashcards
             </div>
             <div class="db-nav-item">
-              <span class="ni-icon">📅</span>
-              خطتي
+              <span class="ni-icon">📅</span> Study Plan
             </div>
             <div class="db-nav-item">
-              <span class="ni-icon">⚡</span>
-              الاختبارات
+              <span class="ni-icon">⚡</span> Quizzes
             </div>
             <div class="db-nav-item">
-              <span class="ni-icon">📊</span>
-              تقاريري
+              <span class="ni-icon">📊</span> Analytics
             </div>
-
             <div class="db-divider-line"></div>
-
             <div class="db-nav-item">
-              <span class="ni-icon">⚙️</span>
-              الإعدادات
+              <span class="ni-icon">⚙️</span> Settings
             </div>
           </nav>
 
-          <!-- User at bottom -->
           <div class="db-user">
-            <div class="db-avatar">أ.ش</div>
+            <div class="db-avatar">AJ</div>
             <div>
-              <div class="db-user-name">أحمد الشمري</div>
-              <div class="db-user-role">طالب جامعي</div>
+              <div class="db-user-name">Alex Johnson</div>
+              <div class="db-user-role">University Student</div>
             </div>
           </div>
         </div>
 
-        <!-- Main Content Panel -->
+        <!-- Main Panel -->
         <div class="db-main">
 
-          <!-- Greeting row -->
           <div class="db-greeting-row">
             <div class="db-greeting">
-              <h3>أهلاً أحمد! 👋</h3>
-              <p>يومك الدراسي:</p>
+              <h3>Good morning, Alex! 👋</h3>
+              <p>Here's your study plan for today</p>
             </div>
-            <div class="db-top-date">السبت، 13 يونيو 2026</div>
+            <div class="db-top-date">Sat, Jun 13 2026</div>
           </div>
 
-          <!-- Stats row -->
           <div class="db-stats-grid">
             <div class="db-stat-card">
-              <div class="db-stat-label">أيام متواصلة</div>
-              <div class="db-stat-value" style="color:#FBBF24">🔥 14 يوم</div>
-              <div class="db-stat-sub">ممتاز! استمر</div>
+              <div class="db-stat-label">Current Streak</div>
+              <div class="db-stat-value" style="color:#FBBF24">🔥 14 days</div>
+              <div class="db-stat-sub">Keep it up!</div>
             </div>
             <div class="db-stat-card">
-              <div class="db-stat-label">للمراجعة اليوم</div>
-              <div class="db-stat-value" style="color:var(--accent)">23 بطاقة</div>
-              <div class="db-stat-sub">↓ 5 من امبارح</div>
+              <div class="db-stat-label">Due Today</div>
+              <div class="db-stat-value" style="color:var(--accent)">23 cards</div>
+              <div class="db-stat-sub">↓ 5 fewer than yesterday</div>
             </div>
             <div class="db-stat-card">
-              <div class="db-stat-label">هدف الأسبوع</div>
+              <div class="db-stat-label">Weekly Goal</div>
               <div class="db-stat-value" style="color:var(--accent2)">78%</div>
-              <div class="db-stat-sub">39 من 50 دقيقة</div>
-              <div class="db-stat-bar">
-                <div class="db-stat-bar-fill"></div>
-              </div>
+              <div class="db-stat-sub">39 of 50 minutes done</div>
+              <div class="db-stat-bar"><div class="db-stat-bar-fill"></div></div>
             </div>
           </div>
 
-          <!-- Timeline — خطة اليوم -->
           <div>
-            <div class="db-section-label">📋 خطة اليوم</div>
+            <div class="db-section-label">📋 Today's Plan</div>
             <div class="timeline">
               <div class="timeline-item tl-done">
                 <div class="tl-icon done-ic">✓</div>
-                <span class="tl-time">09:00</span>
-                <span class="tl-title">مراجعة الفصل الثالث</span>
-                <span class="tl-badge badge-done">مكتمل</span>
+                <span class="tl-time">9:00</span>
+                <span class="tl-title">Review Chapter 3 — Computer Networks</span>
+                <span class="tl-badge badge-done">Done</span>
               </div>
               <div class="timeline-item tl-active">
                 <div class="tl-icon active-ic">▶</div>
                 <span class="tl-time">11:00</span>
-                <span class="tl-title">بطاقات الرياضيات</span>
-                <span class="tl-badge badge-active">جارٍ</span>
+                <span class="tl-title">Flashcards — OSI Model</span>
+                <span class="tl-badge badge-active">Active</span>
               </div>
               <div class="timeline-item">
                 <div class="tl-icon todo-ic"></div>
                 <span class="tl-time">14:00</span>
-                <span class="tl-title">اختبار تكيفي — الفيزياء</span>
+                <span class="tl-title">Adaptive Quiz — TCP/IP Protocols</span>
               </div>
               <div class="timeline-item">
                 <div class="tl-icon todo-ic"></div>
                 <span class="tl-time">16:00</span>
-                <span class="tl-title">محاضر AI — الكيمياء</span>
+                <span class="tl-title">AI Tutor — Chemistry Chapter 4</span>
               </div>
             </div>
           </div>
 
-          <!-- Progress rings -->
           <div>
-            <div class="db-section-label">📈 نسبة الإتقان</div>
+            <div class="db-section-label">📈 Mastery Score</div>
             <div class="progress-rings-row">
-
-              <!-- Riyathiyat 85% -->
               <div class="ring-item">
                 <svg width="64" height="64" viewBox="0 0 64 64">
                   <circle class="ring-bg" cx="32" cy="32" r="26"/>
-                  <!-- circumference = 2πr ≈ 163.4, 85% = 138.9 -->
                   <circle class="ring-fill" cx="32" cy="32" r="26"
-                    stroke="#8B5CF6"
-                    stroke-dasharray="163.4"
-                    stroke-dashoffset="24.5"/>
+                    stroke="#8B5CF6" stroke-dasharray="163.4" stroke-dashoffset="24.5"/>
                   <text x="32" y="36" text-anchor="middle"
-                    style="fill:var(--text);font-size:9px;font-family:Cairo,sans-serif;font-weight:900;transform:rotate(90deg);transform-origin:50% 50%;">
-                    85%
-                  </text>
+                    style="fill:var(--text);font-size:9px;font-family:Inter,sans-serif;font-weight:900;transform:rotate(90deg);transform-origin:50% 50%;">85%</text>
                 </svg>
-                <div class="ring-label-text">الرياضيات</div>
+                <div class="ring-label-text">Math</div>
               </div>
-
-              <!-- Fizya' 62% -->
               <div class="ring-item">
                 <svg width="64" height="64" viewBox="0 0 64 64">
                   <circle class="ring-bg" cx="32" cy="32" r="26"/>
-                  <!-- 62% = 101.3 dashoffset -->
                   <circle class="ring-fill" cx="32" cy="32" r="26"
-                    stroke="#38BDF8"
-                    stroke-dasharray="163.4"
-                    stroke-dashoffset="62.1"/>
+                    stroke="#38BDF8" stroke-dasharray="163.4" stroke-dashoffset="62.1"/>
                   <text x="32" y="36" text-anchor="middle"
-                    style="fill:var(--text);font-size:9px;font-family:Cairo,sans-serif;font-weight:900;transform:rotate(90deg);transform-origin:50% 50%;">
-                    62%
-                  </text>
+                    style="fill:var(--text);font-size:9px;font-family:Inter,sans-serif;font-weight:900;transform:rotate(90deg);transform-origin:50% 50%;">62%</text>
                 </svg>
-                <div class="ring-label-text">الفيزياء</div>
+                <div class="ring-label-text">Physics</div>
               </div>
-
-              <!-- Kimya 45% -->
               <div class="ring-item">
                 <svg width="64" height="64" viewBox="0 0 64 64">
                   <circle class="ring-bg" cx="32" cy="32" r="26"/>
-                  <!-- 45% = 89.9 dashoffset -->
                   <circle class="ring-fill" cx="32" cy="32" r="26"
-                    stroke="#34D399"
-                    stroke-dasharray="163.4"
-                    stroke-dashoffset="89.9"/>
+                    stroke="#34D399" stroke-dasharray="163.4" stroke-dashoffset="89.9"/>
                   <text x="32" y="36" text-anchor="middle"
-                    style="fill:var(--text);font-size:9px;font-family:Cairo,sans-serif;font-weight:900;transform:rotate(90deg);transform-origin:50% 50%;">
-                    45%
-                  </text>
+                    style="fill:var(--text);font-size:9px;font-family:Inter,sans-serif;font-weight:900;transform:rotate(90deg);transform-origin:50% 50%;">45%</text>
                 </svg>
-                <div class="ring-label-text">الكيمياء</div>
+                <div class="ring-label-text">Chemistry</div>
               </div>
-
             </div>
           </div>
 
-          <!-- Flashcard widget -->
           <div class="flashcard-widget">
             <div class="fw-header">
-              <div class="fw-label">🃏 بطاقة نشطة</div>
+              <div class="fw-label">🃏 Active Card</div>
               <div class="fw-count">12 / 23</div>
             </div>
-            <div class="fw-question">ما هو قانون نيوتن الثاني؟</div>
+            <div class="fw-question">What is Newton's Second Law?</div>
             <div class="fw-answer">F = ma</div>
-            <div class="fw-hint">القوة (N) = الكتلة (kg) × التسارع (m/s²)</div>
+            <div class="fw-hint">Force (N) = Mass (kg) × Acceleration (m/s²)</div>
             <div class="fw-actions">
-              <button class="fw-btn fw-yes">أعرفها ✓</button>
-              <button class="fw-btn fw-no">راجع مرة أخرى ↺</button>
+              <button class="fw-btn fw-yes">Got it ✓</button>
+              <button class="fw-btn fw-no">Review again ↺</button>
             </div>
           </div>
 
-        </div><!-- /.db-main -->
+        </div>
 
-        <!-- Right Panel: AI Chat -->
+        <!-- AI Chat Panel -->
         <div class="db-chat">
           <div class="chat-header">
             <span class="chat-header-icon">🤖</span>
             <div class="chat-header-info">
-              <div class="chat-header-title">محاضر AI</div>
+              <div class="chat-header-title">AI Study Tutor</div>
               <div class="chat-header-status">
                 <span class="status-dot"></span>
-                متصل الآن
+                Online now
               </div>
             </div>
           </div>
 
           <div class="chat-messages">
             <div class="chat-bubble bubble-ai">
-              مرحباً أحمد! أنا هنا لمساعدتك في مراجعة مواد اليوم. بماذا تريد البدء؟ 🎓
+              Hey Alex! Ready to study? I've reviewed your Physics notes. What would you like to work on? 🎓
             </div>
             <div class="chat-bubble bubble-user">
-              ما الفرق بين الطاقة الحركية والكامنة؟
+              What's the difference between kinetic and potential energy?
             </div>
             <div class="chat-bubble bubble-ai">
-              <strong>الطاقة الحركية:</strong> طاقة الجسم أثناء حركته<br>
+              <strong>Kinetic energy:</strong> energy an object has due to motion<br>
               KE = ½mv²<br><br>
-              <strong>الطاقة الكامنة:</strong> طاقة مخزّنة بسبب الوضع<br>
+              <strong>Potential energy:</strong> stored energy due to position<br>
               PE = mgh<br><br>
-              مثال: كرة في الهواء لها طاقة كامنة، عند السقوط تتحول إلى حركية ⚡
+              Example: a ball in the air has PE — as it falls, PE converts to KE ⚡
             </div>
             <div class="chat-bubble bubble-user">
-              وكيف تتحول بينهما؟
+              How do they convert into each other?
             </div>
             <div class="chat-bubble bubble-ai">
-              بقانون حفظ الطاقة:<br>
-              KE + PE = ثابت<br><br>
-              عند السقوط: PE تنقص → KE تزيد<br>
-              مثل بندول الساعة: يتبادل الطاقتين باستمرار ✅
+              By the Law of Conservation of Energy:<br>
+              KE + PE = constant<br><br>
+              As the ball falls: PE decreases → KE increases<br>
+              Like a pendulum — constantly trading between the two ✅
             </div>
           </div>
 
           <div class="chat-input-row">
-            <input class="chat-input" type="text" placeholder="اسأل عن أي موضوع..." />
+            <input class="chat-input" type="text" placeholder="Ask about anything in your notes..." />
             <button class="chat-send-btn">↑</button>
           </div>
-        </div><!-- /.db-chat -->
+        </div>
 
-      </div><!-- /.app-shell -->
-    </div><!-- /.browser-wrapper -->
+      </div>
+    </div>
   </div>
 </section>
 
 
-<!-- ============================================================
-     HOW IT WORKS
-     ============================================================ -->
+<!-- HOW IT WORKS -->
 <section class="how-section" id="how">
   <div class="container">
     <div class="section-header">
-      <span class="section-tag">كيف يعمل</span>
-      <h2>ابدأ في <span class="gradient-text">3 خطوات فقط</span></h2>
-      <p>لا تعقيد ولا إعداد مطوّل — ارفع محتواك وابدأ المذاكرة فوراً</p>
+      <span class="section-tag">How It Works</span>
+      <h2>Up and running in <span class="gradient-text">3 steps</span></h2>
+      <p>No complex setup — upload your content and start studying immediately</p>
     </div>
 
     <div class="steps-wrapper">
 
-      <!-- Step 1 -->
       <div class="step-card" style="animation-delay:0.05s">
-        <div class="step-num-circle">١</div>
+        <div class="step-num-circle">1</div>
         <div class="step-icon">📂</div>
-        <h3>ارفع محتواك</h3>
-        <p>ارفع ملفاتك ومحاضراتك وملاحظاتك بأي صيغة — PDF، صور، Word — الذكاء الاصطناعي يقرأ ويفهم كل شيء.</p>
+        <h3>Upload Your Content</h3>
+        <p>Drop in your PDFs, lecture slides, or notes in any format. Our AI reads and understands everything.</p>
       </div>
 
-      <!-- Arrow -->
       <div class="step-arrow">
-        <svg width="40" height="24" viewBox="0 0 40 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-          <path d="M0 12H36M36 12L24 4M36 12L24 20" stroke="url(#arrow-grad)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+        <svg width="40" height="24" viewBox="0 0 40 24" fill="none">
+          <path d="M0 12H36M36 12L24 4M36 12L24 20" stroke="url(#ag1)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
           <defs>
-            <linearGradient id="arrow-grad" x1="0" y1="12" x2="40" y2="12" gradientUnits="userSpaceOnUse">
+            <linearGradient id="ag1" x1="0" y1="12" x2="40" y2="12" gradientUnits="userSpaceOnUse">
               <stop offset="0%" stop-color="#6C35DE" stop-opacity="0.4"/>
               <stop offset="100%" stop-color="#4F46E5" stop-opacity="0.8"/>
             </linearGradient>
@@ -2012,20 +1859,18 @@ footer {
         </svg>
       </div>
 
-      <!-- Step 2 -->
       <div class="step-card" style="animation-delay:0.15s">
-        <div class="step-num-circle">٢</div>
+        <div class="step-num-circle">2</div>
         <div class="step-icon">🧠</div>
-        <h3>ذاكِر بذكاء</h3>
-        <p>يحلل الذكاء الاصطناعي محتواك ويبني خطتك الشخصية — بطاقات ذكية، اختبارات، وجدول مذاكرة محسوب لأهدافك.</p>
+        <h3>Study with AI</h3>
+        <p>AI analyzes your content and builds your personal plan — flashcards, quizzes, and a study schedule calibrated to your goals.</p>
       </div>
 
-      <!-- Arrow -->
       <div class="step-arrow">
-        <svg width="40" height="24" viewBox="0 0 40 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-          <path d="M0 12H36M36 12L24 4M36 12L24 20" stroke="url(#arrow-grad2)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+        <svg width="40" height="24" viewBox="0 0 40 24" fill="none">
+          <path d="M0 12H36M36 12L24 4M36 12L24 20" stroke="url(#ag2)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
           <defs>
-            <linearGradient id="arrow-grad2" x1="0" y1="12" x2="40" y2="12" gradientUnits="userSpaceOnUse">
+            <linearGradient id="ag2" x1="0" y1="12" x2="40" y2="12" gradientUnits="userSpaceOnUse">
               <stop offset="0%" stop-color="#4F46E5" stop-opacity="0.5"/>
               <stop offset="100%" stop-color="#38BDF8" stop-opacity="0.9"/>
             </linearGradient>
@@ -2033,12 +1878,11 @@ footer {
         </svg>
       </div>
 
-      <!-- Step 3 -->
       <div class="step-card" style="animation-delay:0.25s">
-        <div class="step-num-circle">٣</div>
+        <div class="step-num-circle">3</div>
         <div class="step-icon">📈</div>
-        <h3>تتبع تقدمك</h3>
-        <p>راقب تحسنك يوماً بيوم وتكيّف خطتك معك تلقائياً — تحليلات تفصيلية تُظهر نقاط قوتك وما يحتاج مزيداً من الاهتمام.</p>
+        <h3>Track Your Progress</h3>
+        <p>Watch your improvement day by day. Your plan adapts automatically — detailed analytics show exactly where to focus next.</p>
       </div>
 
     </div>
@@ -2046,105 +1890,149 @@ footer {
 </section>
 
 
-<!-- ============================================================
-     CTA SECTION
-     ============================================================ -->
+<!-- COMPARISON -->
+<section class="compare-section" id="compare">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-tag">Comparison</span>
+      <h2>Why <span class="gradient-text">4B Academy?</span></h2>
+      <p>Not just another courses platform — a complete AI-powered study ecosystem</p>
+    </div>
+
+    <div class="compare-table">
+      <div class="compare-row header">
+        <div class="compare-cell">Feature</div>
+        <div class="compare-cell highlight">4B Academy</div>
+        <div class="compare-cell">Coursera</div>
+        <div class="compare-cell">Anki</div>
+        <div class="compare-cell">ChatGPT</div>
+      </div>
+      <div class="compare-row us">
+        <div class="compare-cell">Study from your own files</div>
+        <div class="compare-cell"><span class="check">✓</span></div>
+        <div class="compare-cell"><span class="cross">✗</span></div>
+        <div class="compare-cell"><span class="partial">Partial</span></div>
+        <div class="compare-cell"><span class="check">✓</span></div>
+      </div>
+      <div class="compare-row">
+        <div class="compare-cell">AI-powered spaced repetition</div>
+        <div class="compare-cell"><span class="check">✓</span></div>
+        <div class="compare-cell"><span class="cross">✗</span></div>
+        <div class="compare-cell"><span class="check">✓</span></div>
+        <div class="compare-cell"><span class="cross">✗</span></div>
+      </div>
+      <div class="compare-row us">
+        <div class="compare-cell">Personalized study plan</div>
+        <div class="compare-cell"><span class="check">✓</span></div>
+        <div class="compare-cell"><span class="partial">Partial</span></div>
+        <div class="compare-cell"><span class="cross">✗</span></div>
+        <div class="compare-cell"><span class="cross">✗</span></div>
+      </div>
+      <div class="compare-row">
+        <div class="compare-cell">Adaptive quizzes</div>
+        <div class="compare-cell"><span class="check">✓</span></div>
+        <div class="compare-cell"><span class="partial">Partial</span></div>
+        <div class="compare-cell"><span class="cross">✗</span></div>
+        <div class="compare-cell"><span class="cross">✗</span></div>
+      </div>
+      <div class="compare-row us">
+        <div class="compare-cell">Deep progress analytics</div>
+        <div class="compare-cell"><span class="check">✓</span></div>
+        <div class="compare-cell"><span class="check">✓</span></div>
+        <div class="compare-cell"><span class="partial">Partial</span></div>
+        <div class="compare-cell"><span class="cross">✗</span></div>
+      </div>
+      <div class="compare-row">
+        <div class="compare-cell">AI tutor on your own content</div>
+        <div class="compare-cell"><span class="check">✓</span></div>
+        <div class="compare-cell"><span class="cross">✗</span></div>
+        <div class="compare-cell"><span class="cross">✗</span></div>
+        <div class="compare-cell"><span class="partial">Partial</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- CTA -->
 <section class="cta-section" id="cta">
   <div class="cta-glow"></div>
   <div class="cta-inner">
-    <span class="section-tag">انضم الآن</span>
+    <span class="section-tag">Get Started</span>
 
     <h2>
-      جاهز لتبدأ رحلتك<br>
-      <span class="gradient-text">نحو التفوق؟</span>
+      Ready to transform<br>
+      <span class="gradient-text">how you study?</span>
     </h2>
 
-    <p class="cta-sub">انضم لأكثر من 10,000 طالب يستخدمون ذاكرة كل يوم ويحصلون على نتائج حقيقية</p>
+    <p class="cta-sub">Join 10,000+ students and professionals who use 4B Academy every day and see real results</p>
 
     <div class="cta-btn-wrap">
-      <a href="#" class="cta-main-btn">
-        ابدأ مجاناً الآن ←
-      </a>
-      <p class="cta-fine">لا يلزم بطاقة ائتمانية &nbsp;•&nbsp; مجاناً للأبد في الخطة الأساسية</p>
+      <a href="#" class="cta-main-btn">Start for free →</a>
+      <p class="cta-fine">No credit card required &nbsp;•&nbsp; Free forever on the basic plan</p>
     </div>
   </div>
 </section>
 
 
-<!-- ============================================================
-     FOOTER
-     ============================================================ -->
+<!-- FOOTER -->
 <footer>
   <div class="footer-inner">
 
-    <!-- Brand column -->
     <div class="footer-brand">
-      <div class="footer-logo">ذاكرة | Zekra</div>
-      <p class="footer-tagline">ذاكِر بذكاء. تفوّق بثقة.</p>
-
+      <div class="footer-logo">4B Academy</div>
+      <p class="footer-tagline">Study smarter. Achieve more.<br>AI-powered learning for everyone.</p>
       <div class="footer-socials">
-        <!-- Twitter / X -->
-        <a href="#" class="social-link" aria-label="تويتر">
-          <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
-            <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/>
-          </svg>
+        <a href="#" class="social-link" aria-label="X / Twitter">
+          <svg viewBox="0 0 24 24"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
         </a>
-        <!-- Instagram -->
-        <a href="#" class="social-link" aria-label="إنستغرام">
-          <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
-            <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/>
-          </svg>
+        <a href="#" class="social-link" aria-label="Instagram">
+          <svg viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/></svg>
         </a>
-        <!-- LinkedIn -->
-        <a href="#" class="social-link" aria-label="لينكدإن">
-          <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
-            <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/>
-          </svg>
+        <a href="#" class="social-link" aria-label="LinkedIn">
+          <svg viewBox="0 0 24 24"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
         </a>
       </div>
     </div>
 
-    <!-- Platform column -->
     <div class="footer-col">
-      <h4>المنصة</h4>
+      <h4>Platform</h4>
       <div class="footer-links">
-        <a href="#features">المميزات</a>
-        <a href="#how">كيف يعمل</a>
-        <a href="#cta">الأسعار</a>
-        <a href="#">الجديد</a>
+        <a href="#features">Features</a>
+        <a href="#how">How it works</a>
+        <a href="#cta">Pricing</a>
+        <a href="#">What's new</a>
       </div>
     </div>
 
-    <!-- Company column -->
     <div class="footer-col">
-      <h4>الشركة</h4>
+      <h4>Company</h4>
       <div class="footer-links">
-        <a href="#">من نحن</a>
-        <a href="#">المدونة</a>
-        <a href="#">التواصل</a>
-        <a href="#">الشراكات</a>
+        <a href="#">About us</a>
+        <a href="#">Blog</a>
+        <a href="#">Contact</a>
+        <a href="#">Partnerships</a>
       </div>
     </div>
 
-    <!-- Support column -->
     <div class="footer-col">
-      <h4>الدعم</h4>
+      <h4>Support</h4>
       <div class="footer-links">
-        <a href="#">مركز المساعدة</a>
-        <a href="#">الخصوصية</a>
-        <a href="#">الشروط والأحكام</a>
-        <a href="#">الإبلاغ عن مشكلة</a>
+        <a href="#">Help Center</a>
+        <a href="#">Privacy Policy</a>
+        <a href="#">Terms of Service</a>
+        <a href="#">Report an Issue</a>
       </div>
     </div>
 
-  </div><!-- /.footer-inner -->
+  </div>
 
   <div class="footer-bottom">
-    <p class="footer-copy">© 2025 ذاكرة. جميع الحقوق محفوظة.</p>
+    <p class="footer-copy">© 2026 4B Academy. All rights reserved.</p>
     <div class="footer-bottom-links">
-      <a href="#">الخصوصية</a>
-      <a href="#">الشروط</a>
-      <a href="#">الكوكيز</a>
+      <a href="#">Privacy</a>
+      <a href="#">Terms</a>
+      <a href="#">Cookies</a>
     </div>
   </div>
 </footer>
