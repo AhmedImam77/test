@@ -3,667 +3,2150 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>ذاكرة - منصة المذاكرة الذكية</title>
+<title>ذاكرة | Zekra — منصة المذاكرة الذكية</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;900&display=swap" rel="stylesheet">
 <style>
-  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
-  :root {
-    --primary: #7C3AED;
-    --primary-light: #8B5CF6;
-    --accent: #38BDF8;
-    --accent2: #34D399;
-    --bg: #0A0A14;
-    --bg2: #0F0F1E;
-    --bg3: #141428;
-    --card: rgba(255,255,255,0.04);
-    --card-border: rgba(255,255,255,0.08);
-    --text: #F1F5F9;
-    --text-muted: #94A3B8;
-    --text-dim: #64748B;
-  }
+/* ============================================================
+   RESET & BASE
+   ============================================================ */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
 
-  html { scroll-behavior: smooth; }
+:root {
+  --primary:        #6C35DE;
+  --primary-light:  #8B5CF6;
+  --primary-glow:   rgba(108,53,222,0.35);
+  --secondary:      #4F46E5;
+  --accent:         #38BDF8;
+  --accent2:        #34D399;
+  --accent-glow:    rgba(56,189,248,0.25);
 
-  body {
-    font-family: 'Cairo', sans-serif;
-    background: var(--bg);
-    color: var(--text);
-    overflow-x: hidden;
-    line-height: 1.6;
-  }
+  --bg:             #0F0A1E;
+  --bg2:            #1A1035;
+  --bg3:            #13002B;
+  --bg-card:        rgba(255,255,255,0.05);
+  --border:         rgba(255,255,255,0.10);
+  --border-strong:  rgba(255,255,255,0.18);
 
-  /* ===== NAV ===== */
-  nav {
-    position: fixed; top: 0; right: 0; left: 0; z-index: 100;
-    padding: 1rem 2rem;
-    display: flex; align-items: center; justify-content: space-between;
-    background: rgba(10,10,20,0.8);
-    backdrop-filter: blur(20px);
-    border-bottom: 1px solid var(--card-border);
-  }
-  .nav-logo {
-    font-size: 1.5rem; font-weight: 900;
-    background: linear-gradient(135deg, #8B5CF6, #38BDF8);
-    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
-    background-clip: text;
-  }
-  .nav-links { display: flex; gap: 2rem; list-style: none; }
-  .nav-links a { color: var(--text-muted); text-decoration: none; font-size: 0.9rem; transition: color 0.2s; }
-  .nav-links a:hover { color: var(--text); }
-  .nav-cta {
-    padding: 0.5rem 1.5rem; border-radius: 50px;
-    background: linear-gradient(135deg, var(--primary), #4F46E5);
-    color: white; text-decoration: none; font-size: 0.9rem; font-weight: 600;
-    transition: transform 0.2s, box-shadow 0.2s;
-  }
-  .nav-cta:hover { transform: translateY(-1px); box-shadow: 0 8px 25px rgba(124,58,237,0.4); }
+  --text:           #F1F5F9;
+  --text-muted:     #94A3B8;
+  --text-dim:       #64748B;
 
-  /* ===== HERO ===== */
-  .hero {
-    min-height: 100vh;
-    display: flex; align-items: center; justify-content: center;
+  --radius:         16px;
+  --radius-lg:      24px;
+  --radius-full:    9999px;
+  --blur:           blur(20px);
+
+  --transition:     all 0.25s ease;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'Cairo', sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  overflow-x: hidden;
+  line-height: 1.65;
+}
+
+a { text-decoration: none; color: inherit; }
+ul { list-style: none; }
+img { display: block; max-width: 100%; }
+
+/* ============================================================
+   UTILITIES
+   ============================================================ */
+.container { max-width: 1140px; margin: 0 auto; padding: 0 1.5rem; }
+
+.gradient-text {
+  background: linear-gradient(135deg, #A78BFA 0%, #38BDF8 50%, #34D399 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  background-size: 200% 200%;
+  animation: shimmer 4s ease infinite;
+}
+
+.glass {
+  background: var(--bg-card);
+  backdrop-filter: var(--blur);
+  -webkit-backdrop-filter: var(--blur);
+  border: 1px solid var(--border);
+}
+
+.section-tag {
+  display: inline-block;
+  padding: 0.3rem 1rem;
+  border-radius: var(--radius-full);
+  background: rgba(108,53,222,0.15);
+  border: 1px solid rgba(108,53,222,0.30);
+  color: var(--primary-light);
+  font-size: 0.82rem;
+  font-weight: 600;
+  margin-bottom: 1rem;
+  letter-spacing: 0.02em;
+}
+
+.section-header {
+  text-align: center;
+  margin-bottom: 4rem;
+}
+.section-header h2 {
+  font-size: clamp(1.9rem, 4vw, 3rem);
+  font-weight: 900;
+  line-height: 1.2;
+  margin-bottom: 0.85rem;
+}
+.section-header p {
+  color: var(--text-muted);
+  font-size: 1.05rem;
+  max-width: 520px;
+  margin: 0 auto;
+}
+
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.85rem 2.2rem;
+  border-radius: var(--radius-full);
+  background: linear-gradient(135deg, var(--primary), var(--secondary));
+  color: #fff;
+  font-family: 'Cairo', sans-serif;
+  font-size: 1rem;
+  font-weight: 700;
+  border: none;
+  cursor: pointer;
+  transition: var(--transition);
+  position: relative;
+  overflow: hidden;
+}
+.btn-primary::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: rgba(255,255,255,0.12);
+  opacity: 0;
+  transition: opacity 0.2s;
+}
+.btn-primary:hover { transform: translateY(-2px); box-shadow: 0 14px 40px var(--primary-glow); }
+.btn-primary:hover::after { opacity: 1; }
+
+.btn-ghost {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.85rem 2.2rem;
+  border-radius: var(--radius-full);
+  background: transparent;
+  border: 1px solid var(--border-strong);
+  color: var(--text);
+  font-family: 'Cairo', sans-serif;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: var(--transition);
+}
+.btn-ghost:hover {
+  background: rgba(255,255,255,0.07);
+  border-color: rgba(255,255,255,0.28);
+}
+
+/* ============================================================
+   KEYFRAME ANIMATIONS
+   ============================================================ */
+@keyframes blobFloat {
+  0%,100% { transform: translateY(0px) scale(1); }
+  33%      { transform: translateY(-30px) scale(1.04); }
+  66%      { transform: translateY(15px) scale(0.97); }
+}
+
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(28px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fadeInDown {
+  from { opacity: 0; transform: translateY(-20px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fadeInLeft {
+  from { opacity: 0; transform: translateX(28px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes glowPulse {
+  0%,100% { box-shadow: 0 0 20px var(--primary-glow); }
+  50%      { box-shadow: 0 0 50px var(--primary-glow), 0 0 80px rgba(108,53,222,0.2); }
+}
+
+@keyframes float {
+  0%,100% { transform: translateY(0); }
+  50%      { transform: translateY(-10px); }
+}
+
+@keyframes shimmer {
+  0%   { background-position: 0% 50%; }
+  50%  { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+@keyframes pulseRing {
+  0%,100% { opacity: 1; }
+  50%      { opacity: 0.45; }
+}
+
+@keyframes rotateSlow {
+  from { transform: rotate(0deg); }
+  to   { transform: rotate(360deg); }
+}
+
+@keyframes badgeFloat {
+  0%,100% { transform: translateY(0) rotate(-2deg); }
+  50%      { transform: translateY(-8px) rotate(1deg); }
+}
+
+@keyframes spin {
+  from { transform: rotate(-90deg) rotate(0deg); }
+  to   { transform: rotate(-90deg) rotate(360deg); }
+}
+
+/* ============================================================
+   NAVIGATION
+   ============================================================ */
+.nav {
+  position: fixed;
+  top: 0; right: 0; left: 0;
+  z-index: 1000;
+  padding: 0 1.5rem;
+  height: 68px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: rgba(15,10,30,0.75);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  border-bottom: 1px solid var(--border);
+  animation: fadeInDown 0.6s ease both;
+}
+
+.nav-logo {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  font-size: 1.45rem;
+  font-weight: 900;
+}
+.nav-logo-text {
+  background: linear-gradient(135deg, #A78BFA, #38BDF8);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+.nav-logo svg {
+  width: 34px; height: 34px;
+  filter: drop-shadow(0 0 8px rgba(108,53,222,0.6));
+}
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+}
+.nav-links a {
+  padding: 0.45rem 0.9rem;
+  border-radius: var(--radius-full);
+  font-size: 0.92rem;
+  color: var(--text-muted);
+  font-weight: 600;
+  transition: var(--transition);
+}
+.nav-links a:hover {
+  color: var(--text);
+  background: rgba(255,255,255,0.06);
+}
+
+.nav-right {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+.nav-cta {
+  padding: 0.5rem 1.4rem;
+  border-radius: var(--radius-full);
+  background: linear-gradient(135deg, var(--primary), var(--secondary));
+  color: #fff;
+  font-size: 0.92rem;
+  font-weight: 700;
+  transition: var(--transition);
+  animation: glowPulse 3s ease infinite;
+}
+.nav-cta:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 8px 28px var(--primary-glow);
+}
+
+.nav-hamburger {
+  display: none;
+  flex-direction: column;
+  gap: 5px;
+  cursor: pointer;
+  padding: 4px;
+}
+.nav-hamburger span {
+  display: block;
+  width: 22px; height: 2px;
+  background: var(--text-muted);
+  border-radius: 2px;
+  transition: var(--transition);
+}
+
+/* ============================================================
+   HERO
+   ============================================================ */
+.hero {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  padding: 7rem 1.5rem 5rem;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Animated background blobs */
+.hero-blob {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(80px);
+  pointer-events: none;
+}
+.hero-blob-1 {
+  width: 600px; height: 600px;
+  background: radial-gradient(circle, rgba(108,53,222,0.35) 0%, transparent 70%);
+  top: -100px; right: -150px;
+  animation: blobFloat 9s ease-in-out infinite;
+}
+.hero-blob-2 {
+  width: 450px; height: 450px;
+  background: radial-gradient(circle, rgba(79,70,229,0.25) 0%, transparent 70%);
+  bottom: -80px; left: -100px;
+  animation: blobFloat 12s ease-in-out infinite reverse;
+  animation-delay: -4s;
+}
+.hero-blob-3 {
+  width: 280px; height: 280px;
+  background: radial-gradient(circle, rgba(56,189,248,0.18) 0%, transparent 70%);
+  top: 40%; left: 30%;
+  animation: blobFloat 7s ease-in-out infinite;
+  animation-delay: -2s;
+}
+
+/* Grid overlay */
+.hero-grid {
+  position: absolute;
+  inset: 0;
+  opacity: 0.03;
+  background-image:
+    linear-gradient(rgba(255,255,255,0.6) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,0.6) 1px, transparent 1px);
+  background-size: 60px 60px;
+  pointer-events: none;
+}
+
+/* Sparkle pseudo-elements */
+.hero::before {
+  content: '✦';
+  position: absolute;
+  top: 18%; right: 12%;
+  font-size: 1.5rem;
+  color: rgba(167,139,250,0.5);
+  animation: float 4s ease-in-out infinite;
+}
+.hero::after {
+  content: '✦';
+  position: absolute;
+  bottom: 22%; left: 10%;
+  font-size: 1rem;
+  color: rgba(56,189,248,0.4);
+  animation: float 5.5s ease-in-out infinite reverse;
+  animation-delay: -2s;
+}
+
+.hero-inner {
+  position: relative;
+  max-width: 1140px;
+  margin: 0 auto;
+  width: 100%;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4rem;
+  align-items: center;
+}
+
+.hero-text { animation: fadeInUp 0.8s ease 0.1s both; }
+
+.hero-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  padding: 0.38rem 1rem;
+  border-radius: var(--radius-full);
+  background: rgba(108,53,222,0.15);
+  border: 1px solid rgba(108,53,222,0.35);
+  color: #A78BFA;
+  font-size: 0.83rem;
+  font-weight: 600;
+  margin-bottom: 1.5rem;
+}
+.hero-badge-dot {
+  width: 7px; height: 7px;
+  border-radius: 50%;
+  background: var(--accent2);
+  animation: pulseRing 2s ease infinite;
+}
+
+.hero h1 {
+  font-size: clamp(2.6rem, 5vw, 4.2rem);
+  font-weight: 900;
+  line-height: 1.18;
+  margin-bottom: 1.4rem;
+  color: var(--text);
+}
+
+.hero-sub {
+  font-size: 1.08rem;
+  color: var(--text-muted);
+  line-height: 1.75;
+  max-width: 480px;
+  margin-bottom: 2.5rem;
+}
+
+.hero-actions {
+  display: flex;
+  gap: 1rem;
+  flex-wrap: wrap;
+  margin-bottom: 3rem;
+}
+
+.hero-stats-row {
+  display: flex;
+  gap: 1.8rem;
+  flex-wrap: wrap;
+}
+.hero-stat {
+  display: flex;
+  flex-direction: column;
+}
+.hero-stat-num {
+  font-size: 1.6rem;
+  font-weight: 900;
+  color: var(--text);
+  line-height: 1;
+}
+.hero-stat-label {
+  font-size: 0.78rem;
+  color: var(--text-dim);
+  margin-top: 0.2rem;
+}
+
+/* Hero visual — floating card side */
+.hero-visual {
+  position: relative;
+  animation: fadeInLeft 0.9s ease 0.3s both;
+}
+
+.hero-card-main {
+  background: rgba(255,255,255,0.05);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(255,255,255,0.12);
+  border-radius: var(--radius-lg);
+  padding: 1.75rem;
+  position: relative;
+  z-index: 2;
+  animation: float 6s ease-in-out infinite;
+  box-shadow: 0 30px 80px rgba(0,0,0,0.5), 0 0 0 1px rgba(108,53,222,0.2);
+}
+.hc-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 1.25rem;
+}
+.hc-label {
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--primary-light);
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+.hc-dot {
+  width: 6px; height: 6px;
+  border-radius: 50%;
+  background: var(--accent2);
+  animation: pulseRing 1.5s infinite;
+}
+.hc-subject {
+  font-size: 0.72rem;
+  color: var(--text-dim);
+  background: rgba(255,255,255,0.06);
+  padding: 0.2rem 0.7rem;
+  border-radius: var(--radius-full);
+}
+.hc-question {
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--text);
+  margin-bottom: 1rem;
+  line-height: 1.5;
+}
+.hc-divider {
+  height: 1px;
+  background: var(--border);
+  margin-bottom: 1rem;
+}
+.hc-answer {
+  font-size: 1.2rem;
+  font-weight: 900;
+  color: var(--accent);
+  text-align: center;
+  padding: 0.5rem 0;
+  margin-bottom: 1.25rem;
+  font-family: monospace;
+}
+.hc-actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.6rem;
+}
+.hc-btn {
+  padding: 0.55rem;
+  border-radius: 10px;
+  border: none;
+  font-family: 'Cairo', sans-serif;
+  font-size: 0.82rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: var(--transition);
+}
+.hc-btn-yes { background: rgba(52,211,153,0.2); color: var(--accent2); }
+.hc-btn-no  { background: rgba(248,113,113,0.2); color: #F87171; }
+.hc-progress {
+  margin-top: 1rem;
+  height: 4px;
+  background: rgba(255,255,255,0.08);
+  border-radius: 4px;
+  overflow: hidden;
+}
+.hc-progress-bar {
+  height: 100%;
+  width: 60%;
+  background: linear-gradient(90deg, var(--primary), var(--accent));
+  border-radius: 4px;
+}
+.hc-footer {
+  margin-top: 0.6rem;
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.7rem;
+  color: var(--text-dim);
+}
+
+/* Floating stat badges on hero visual */
+.hero-badge-float {
+  position: absolute;
+  background: rgba(15,10,30,0.85);
+  backdrop-filter: blur(16px);
+  border: 1px solid var(--border-strong);
+  border-radius: 14px;
+  padding: 0.6rem 1rem;
+  font-size: 0.82rem;
+  font-weight: 700;
+  white-space: nowrap;
+  z-index: 3;
+  box-shadow: 0 8px 32px rgba(0,0,0,0.4);
+}
+.hbf-1 {
+  top: -1.2rem;
+  left: -1.5rem;
+  animation: badgeFloat 5s ease-in-out infinite;
+  color: #FBBF24;
+}
+.hbf-2 {
+  bottom: 1rem;
+  left: -2rem;
+  animation: badgeFloat 6s ease-in-out infinite;
+  animation-delay: -2s;
+  color: var(--accent);
+}
+.hbf-3 {
+  bottom: -1rem;
+  right: -1rem;
+  animation: badgeFloat 4.5s ease-in-out infinite reverse;
+  animation-delay: -1s;
+  color: var(--accent2);
+}
+
+/* Sparkle decorations near card */
+.hero-sparkle {
+  position: absolute;
+  color: rgba(167,139,250,0.6);
+  font-size: 1.2rem;
+  animation: float 3.5s ease-in-out infinite;
+  pointer-events: none;
+}
+.hs-1 { top: -2rem; right: 1rem; animation-delay: 0s; }
+.hs-2 { bottom: 2rem; right: -1.5rem; animation-delay: -1.5s; font-size: 0.85rem; }
+.hs-3 { top: 40%; left: -2.5rem; animation-delay: -3s; font-size: 0.7rem; color: rgba(56,189,248,0.5); }
+
+/* ============================================================
+   FEATURES SECTION
+   ============================================================ */
+.features-section {
+  padding: 100px 1.5rem;
+  background: var(--bg2);
+  position: relative;
+  overflow: hidden;
+}
+.features-section::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 50%;
+  transform: translateX(-50%);
+  width: 800px; height: 1px;
+  background: linear-gradient(90deg, transparent, var(--primary), transparent);
+}
+
+.features-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.5rem;
+}
+
+.feature-card {
+  background: var(--bg-card);
+  backdrop-filter: var(--blur);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 2rem;
+  transition: var(--transition);
+  position: relative;
+  overflow: hidden;
+  animation: fadeInUp 0.6s ease both;
+}
+.feature-card::before {
+  content: '';
+  position: absolute;
+  top: 0; right: 0; left: 0;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, var(--primary), transparent);
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+.feature-card:hover {
+  transform: translateY(-6px);
+  border-color: rgba(108,53,222,0.35);
+  box-shadow: 0 24px 60px rgba(0,0,0,0.4), 0 0 40px rgba(108,53,222,0.12);
+}
+.feature-card:hover::before { opacity: 1; }
+
+.feature-icon-wrap {
+  width: 56px; height: 56px;
+  border-radius: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.6rem;
+  margin-bottom: 1.3rem;
+  position: relative;
+}
+
+.feature-card h3 {
+  font-size: 1.08rem;
+  font-weight: 700;
+  margin-bottom: 0.6rem;
+  color: var(--text);
+}
+.feature-card p {
+  font-size: 0.88rem;
+  color: var(--text-muted);
+  line-height: 1.75;
+}
+
+/* icon bg variants */
+.fi-purple { background: rgba(108,53,222,0.18); }
+.fi-blue   { background: rgba(56,189,248,0.15); }
+.fi-green  { background: rgba(52,211,153,0.15); }
+.fi-orange { background: rgba(251,146,60,0.15); }
+.fi-red    { background: rgba(248,113,113,0.13); }
+.fi-violet { background: rgba(167,139,250,0.15); }
+
+/* ============================================================
+   DASHBOARD SECTION
+   ============================================================ */
+.dashboard-section {
+  padding: 100px 1.5rem;
+  background: var(--bg);
+  position: relative;
+}
+.dashboard-section::after {
+  content: '';
+  position: absolute;
+  bottom: 0; left: 50%;
+  transform: translateX(-50%);
+  width: 600px; height: 1px;
+  background: linear-gradient(90deg, transparent, var(--secondary), transparent);
+}
+
+/* Browser chrome wrapper */
+.browser-wrapper {
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow:
+    0 50px 120px rgba(0,0,0,0.7),
+    0 0 0 1px var(--border),
+    0 0 80px rgba(108,53,222,0.12);
+  max-width: 1100px;
+  margin: 0 auto;
+  animation: fadeInUp 0.8s ease 0.2s both;
+}
+
+.browser-chrome {
+  background: #1C1C28;
+  padding: 0.75rem 1.2rem;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  border-bottom: 1px solid rgba(255,255,255,0.07);
+}
+.browser-dots {
+  display: flex;
+  gap: 7px;
+  align-items: center;
+}
+.browser-dot {
+  width: 13px; height: 13px;
+  border-radius: 50%;
+}
+.bd-red    { background: #FF5F57; }
+.bd-yellow { background: #FEBC2E; }
+.bd-green  { background: #28C840; }
+
+.browser-url-bar {
+  flex: 1;
+  background: rgba(255,255,255,0.06);
+  border: 1px solid rgba(255,255,255,0.08);
+  border-radius: var(--radius-full);
+  padding: 0.3rem 1rem;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.78rem;
+  color: var(--text-dim);
+  max-width: 420px;
+  margin: 0 auto;
+}
+.browser-url-icon {
+  width: 12px; height: 12px;
+  background: var(--accent2);
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+/* App layout inside browser */
+.app-shell {
+  display: grid;
+  grid-template-columns: 220px 1fr 280px;
+  min-height: 580px;
+  background: #0F0A1E;
+  overflow: hidden;
+}
+
+/* Sidebar */
+.db-sidebar {
+  background: rgba(0,0,0,0.35);
+  border-left: 1px solid var(--border);
+  padding: 1.5rem 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+.db-logo {
+  font-size: 1.2rem;
+  font-weight: 900;
+  margin-bottom: 1.8rem;
+  padding: 0 0.5rem;
+  background: linear-gradient(135deg, #A78BFA, #38BDF8);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+.db-nav {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+  flex: 1;
+}
+.db-nav-item {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.58rem 0.75rem;
+  border-radius: 10px;
+  font-size: 0.84rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  cursor: pointer;
+  transition: var(--transition);
+}
+.db-nav-item:hover:not(.active) {
+  background: rgba(255,255,255,0.05);
+  color: var(--text);
+}
+.db-nav-item.active {
+  background: linear-gradient(135deg, rgba(108,53,222,0.25), rgba(79,70,229,0.15));
+  color: var(--primary-light);
+  border: 1px solid rgba(108,53,222,0.25);
+}
+.db-nav-item .ni-icon { font-size: 1rem; flex-shrink: 0; }
+.db-divider-line {
+  height: 1px;
+  background: var(--border);
+  margin: 0.75rem 0;
+}
+.db-user {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.7rem;
+  border-radius: 10px;
+  background: rgba(255,255,255,0.04);
+  border: 1px solid var(--border);
+  margin-top: auto;
+}
+.db-avatar {
+  width: 34px; height: 34px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--primary), var(--secondary));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.72rem;
+  font-weight: 900;
+  color: #fff;
+  flex-shrink: 0;
+}
+.db-user-name { font-size: 0.8rem; font-weight: 700; color: var(--text); }
+.db-user-role { font-size: 0.68rem; color: var(--text-dim); }
+
+/* Main content panel */
+.db-main {
+  padding: 1.5rem;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 1.1rem;
+}
+
+.db-greeting-row {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+}
+.db-greeting h3 {
+  font-size: 1.05rem;
+  font-weight: 700;
+  margin-bottom: 0.15rem;
+}
+.db-greeting p {
+  font-size: 0.78rem;
+  color: var(--text-muted);
+}
+.db-top-date {
+  font-size: 0.72rem;
+  color: var(--text-dim);
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  padding: 0.3rem 0.8rem;
+  border-radius: var(--radius-full);
+}
+
+/* Stats row */
+.db-stats-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.75rem;
+}
+.db-stat-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 0.85rem 1rem;
+}
+.db-stat-label {
+  font-size: 0.68rem;
+  color: var(--text-dim);
+  margin-bottom: 0.3rem;
+  font-weight: 600;
+}
+.db-stat-value {
+  font-size: 1.4rem;
+  font-weight: 900;
+  line-height: 1;
+  margin-bottom: 0.2rem;
+}
+.db-stat-sub {
+  font-size: 0.66rem;
+  color: var(--text-muted);
+}
+.db-stat-bar {
+  height: 3px;
+  background: rgba(255,255,255,0.07);
+  border-radius: 3px;
+  margin-top: 0.5rem;
+  overflow: hidden;
+}
+.db-stat-bar-fill {
+  height: 100%;
+  border-radius: 3px;
+  background: linear-gradient(90deg, var(--primary), var(--accent));
+  width: 78%;
+}
+
+/* Timeline */
+.db-section-label {
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--text-muted);
+  margin-bottom: 0.5rem;
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+.timeline {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+.timeline-item {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  padding: 0.58rem 0.85rem;
+  border-radius: 10px;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  font-size: 0.8rem;
+}
+.timeline-item.tl-done { opacity: 0.55; }
+.timeline-item.tl-done .tl-title { text-decoration: line-through; }
+.timeline-item.tl-active {
+  border-color: rgba(108,53,222,0.4);
+  background: rgba(108,53,222,0.1);
+}
+.tl-icon {
+  width: 20px; height: 20px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.65rem;
+  flex-shrink: 0;
+}
+.tl-icon.done-ic  { background: rgba(52,211,153,0.25); color: var(--accent2); font-size: 0.8rem; }
+.tl-icon.active-ic{ background: rgba(56,189,248,0.25); color: var(--accent); font-size: 0.8rem; animation: pulseRing 1.5s infinite; }
+.tl-icon.todo-ic  { border: 2px solid var(--border); background: transparent; }
+.tl-time { font-size: 0.67rem; color: var(--text-dim); flex-shrink: 0; width: 38px; }
+.tl-title { flex: 1; font-weight: 600; color: var(--text); }
+.tl-badge {
+  font-size: 0.62rem;
+  font-weight: 700;
+  padding: 0.15rem 0.55rem;
+  border-radius: var(--radius-full);
+  flex-shrink: 0;
+}
+.badge-done   { background: rgba(52,211,153,0.2); color: var(--accent2); }
+.badge-active { background: rgba(56,189,248,0.2); color: var(--accent); }
+
+/* Flashcard widget */
+.flashcard-widget {
+  background: linear-gradient(135deg, rgba(108,53,222,0.12), rgba(79,70,229,0.08));
+  border: 1px solid rgba(108,53,222,0.3);
+  border-radius: 14px;
+  padding: 1.1rem;
+}
+.fw-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 0.75rem;
+}
+.fw-label {
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: var(--primary-light);
+  display: flex;
+  align-items: center;
+  gap: 0.3rem;
+}
+.fw-count {
+  font-size: 0.67rem;
+  color: var(--text-dim);
+  background: rgba(255,255,255,0.06);
+  padding: 0.15rem 0.55rem;
+  border-radius: var(--radius-full);
+}
+.fw-question {
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: var(--text);
+  margin-bottom: 0.5rem;
+}
+.fw-answer {
+  font-size: 1rem;
+  font-weight: 900;
+  color: var(--accent);
+  font-family: monospace;
+  padding: 0.35rem 0;
+  margin-bottom: 0.75rem;
+}
+.fw-hint { font-size: 0.68rem; color: var(--text-dim); margin-bottom: 0.85rem; }
+.fw-actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.5rem;
+}
+.fw-btn {
+  padding: 0.42rem;
+  border-radius: 8px;
+  border: none;
+  font-family: 'Cairo', sans-serif;
+  font-size: 0.75rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: var(--transition);
+}
+.fw-yes  { background: rgba(52,211,153,0.2); color: var(--accent2); }
+.fw-no   { background: rgba(248,113,113,0.2); color: #F87171; }
+.fw-yes:hover { background: rgba(52,211,153,0.3); }
+.fw-no:hover  { background: rgba(248,113,113,0.3); }
+
+/* Progress rings panel (inside main, below timeline) */
+.progress-rings-row {
+  display: flex;
+  gap: 1rem;
+  align-items: center;
+  flex-wrap: wrap;
+}
+.ring-item { text-align: center; }
+.ring-item svg { display: block; margin: 0 auto; transform: rotate(-90deg); }
+.ring-bg   { fill: none; stroke: rgba(255,255,255,0.07); stroke-width: 5; }
+.ring-fill { fill: none; stroke-width: 5; stroke-linecap: round; transition: stroke-dashoffset 1s ease; }
+.ring-label-text {
+  font-size: 0.67rem;
+  color: var(--text-muted);
+  margin-top: 0.35rem;
+  font-weight: 600;
+}
+
+/* Right panel — AI Chat */
+.db-chat {
+  border-right: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  background: rgba(0,0,0,0.2);
+  overflow: hidden;
+}
+.chat-header {
+  padding: 1rem 1.2rem;
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  background: rgba(0,0,0,0.25);
+}
+.chat-header-icon {
+  font-size: 1.1rem;
+}
+.chat-header-info { flex: 1; }
+.chat-header-title { font-size: 0.85rem; font-weight: 700; }
+.chat-header-status {
+  font-size: 0.68rem;
+  color: var(--accent2);
+  display: flex;
+  align-items: center;
+  gap: 0.3rem;
+}
+.status-dot {
+  width: 6px; height: 6px;
+  border-radius: 50%;
+  background: var(--accent2);
+  animation: pulseRing 2s infinite;
+}
+.chat-messages {
+  flex: 1;
+  padding: 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+  overflow-y: auto;
+}
+.chat-bubble {
+  padding: 0.65rem 0.9rem;
+  border-radius: 12px;
+  font-size: 0.78rem;
+  line-height: 1.6;
+  max-width: 94%;
+}
+.bubble-user {
+  background: rgba(56,189,248,0.12);
+  border: 1px solid rgba(56,189,248,0.2);
+  color: var(--text);
+  align-self: flex-start;
+  border-radius: 12px 12px 12px 4px;
+}
+.bubble-ai {
+  background: rgba(108,53,222,0.15);
+  border: 1px solid rgba(108,53,222,0.25);
+  color: var(--text);
+  align-self: flex-end;
+  border-radius: 12px 12px 4px 12px;
+}
+.chat-input-row {
+  padding: 0.85rem;
+  border-top: 1px solid var(--border);
+  display: flex;
+  gap: 0.5rem;
+  align-items: center;
+  background: rgba(0,0,0,0.2);
+}
+.chat-input {
+  flex: 1;
+  background: rgba(255,255,255,0.05);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-full);
+  padding: 0.45rem 1rem;
+  color: var(--text-muted);
+  font-family: 'Cairo', sans-serif;
+  font-size: 0.77rem;
+  outline: none;
+  transition: border-color 0.2s;
+}
+.chat-input:focus { border-color: rgba(108,53,222,0.5); }
+.chat-send-btn {
+  width: 34px; height: 34px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--primary), var(--secondary));
+  border: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.9rem;
+  color: white;
+  flex-shrink: 0;
+  transition: var(--transition);
+}
+.chat-send-btn:hover { transform: scale(1.1); box-shadow: 0 4px 16px var(--primary-glow); }
+
+/* ============================================================
+   HOW IT WORKS
+   ============================================================ */
+.how-section {
+  padding: 100px 1.5rem;
+  background: var(--bg2);
+  position: relative;
+}
+
+.steps-wrapper {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr auto 1fr;
+  gap: 0;
+  align-items: center;
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+.step-card {
+  text-align: center;
+  padding: 2.5rem 1.5rem;
+  border-radius: var(--radius-lg);
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  transition: var(--transition);
+  animation: fadeInUp 0.7s ease both;
+  position: relative;
+  overflow: hidden;
+}
+.step-card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, rgba(108,53,222,0.06), transparent);
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+.step-card:hover { border-color: rgba(108,53,222,0.35); transform: translateY(-4px); }
+.step-card:hover::before { opacity: 1; }
+
+.step-num-circle {
+  width: 64px; height: 64px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--primary), var(--secondary));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.5rem;
+  font-weight: 900;
+  color: #fff;
+  margin: 0 auto 1.5rem;
+  box-shadow: 0 8px 30px var(--primary-glow);
+  animation: glowPulse 3s ease infinite;
+}
+.step-icon { font-size: 1.8rem; margin-bottom: 1rem; }
+.step-card h3 {
+  font-size: 1.1rem;
+  font-weight: 700;
+  margin-bottom: 0.65rem;
+  color: var(--text);
+}
+.step-card p {
+  font-size: 0.87rem;
+  color: var(--text-muted);
+  line-height: 1.7;
+}
+
+.step-arrow {
+  font-size: 2rem;
+  color: rgba(108,53,222,0.4);
+  text-align: center;
+  padding: 0 0.5rem;
+  flex-shrink: 0;
+  position: relative;
+}
+.step-arrow::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  right: 0; left: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(108,53,222,0.3), transparent);
+  transform: translateY(-50%);
+}
+
+/* ============================================================
+   CTA SECTION
+   ============================================================ */
+.cta-section {
+  padding: 120px 1.5rem;
+  background: var(--bg);
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+.cta-glow {
+  position: absolute;
+  top: 50%; left: 50%;
+  transform: translate(-50%, -50%);
+  width: 700px; height: 400px;
+  background: radial-gradient(ellipse, rgba(108,53,222,0.25) 0%, rgba(79,70,229,0.12) 40%, transparent 70%);
+  pointer-events: none;
+}
+.cta-section::before {
+  content: '✦';
+  position: absolute;
+  top: 15%; right: 8%;
+  font-size: 2rem;
+  color: rgba(167,139,250,0.25);
+  animation: float 5s ease-in-out infinite;
+}
+.cta-section::after {
+  content: '✦';
+  position: absolute;
+  bottom: 15%; left: 8%;
+  font-size: 1.2rem;
+  color: rgba(56,189,248,0.25);
+  animation: float 4s ease-in-out infinite reverse;
+}
+.cta-inner {
+  position: relative;
+  max-width: 680px;
+  margin: 0 auto;
+}
+.cta-section h2 {
+  font-size: clamp(2rem, 4.5vw, 3.2rem);
+  font-weight: 900;
+  line-height: 1.2;
+  margin-bottom: 1rem;
+}
+.cta-section .cta-sub {
+  font-size: 1.05rem;
+  color: var(--text-muted);
+  margin-bottom: 2.5rem;
+}
+.cta-btn-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+}
+.cta-main-btn {
+  padding: 1.1rem 3rem;
+  font-size: 1.1rem;
+  border-radius: var(--radius-full);
+  background: linear-gradient(135deg, var(--primary), var(--secondary));
+  color: #fff;
+  font-family: 'Cairo', sans-serif;
+  font-weight: 700;
+  border: none;
+  cursor: pointer;
+  transition: var(--transition);
+  animation: glowPulse 3s ease infinite;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+.cta-main-btn:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 20px 50px var(--primary-glow);
+}
+.cta-fine {
+  font-size: 0.82rem;
+  color: var(--text-dim);
+}
+
+/* ============================================================
+   FOOTER
+   ============================================================ */
+footer {
+  background: var(--bg2);
+  border-top: 1px solid var(--border);
+  padding: 4rem 1.5rem 2rem;
+}
+.footer-inner {
+  max-width: 1140px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1.5fr 1fr 1fr 1fr;
+  gap: 3rem;
+  margin-bottom: 3rem;
+}
+.footer-brand { }
+.footer-logo {
+  font-size: 1.5rem;
+  font-weight: 900;
+  background: linear-gradient(135deg, #A78BFA, #38BDF8);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  margin-bottom: 0.75rem;
+  display: inline-block;
+}
+.footer-tagline {
+  font-size: 0.88rem;
+  color: var(--text-muted);
+  margin-bottom: 1.5rem;
+  font-style: italic;
+  line-height: 1.6;
+}
+.footer-socials {
+  display: flex;
+  gap: 0.75rem;
+}
+.social-link {
+  width: 38px; height: 38px;
+  border-radius: 10px;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: var(--transition);
+  color: var(--text-muted);
+}
+.social-link:hover {
+  border-color: rgba(108,53,222,0.4);
+  background: rgba(108,53,222,0.12);
+  color: var(--primary-light);
+  transform: translateY(-2px);
+}
+.social-link svg { width: 16px; height: 16px; fill: currentColor; }
+
+.footer-col h4 {
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: var(--text);
+  margin-bottom: 1.2rem;
+}
+.footer-links {
+  display: flex;
+  flex-direction: column;
+  gap: 0.7rem;
+}
+.footer-links a {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  transition: color 0.2s;
+}
+.footer-links a:hover { color: var(--primary-light); }
+
+.footer-bottom {
+  max-width: 1140px;
+  margin: 0 auto;
+  padding-top: 2rem;
+  border-top: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+.footer-copy {
+  font-size: 0.82rem;
+  color: var(--text-dim);
+}
+.footer-bottom-links {
+  display: flex;
+  gap: 1.5rem;
+}
+.footer-bottom-links a {
+  font-size: 0.8rem;
+  color: var(--text-dim);
+  transition: color 0.2s;
+}
+.footer-bottom-links a:hover { color: var(--text-muted); }
+
+/* ============================================================
+   RESPONSIVE — TABLET 1024px
+   ============================================================ */
+@media (max-width: 1024px) {
+  .hero-inner {
+    grid-template-columns: 1fr;
     text-align: center;
-    padding: 6rem 2rem 4rem;
-    position: relative;
-    overflow: hidden;
+    gap: 3rem;
   }
-  .hero-bg {
-    position: absolute; inset: 0;
-    background:
-      radial-gradient(ellipse 80% 60% at 50% -10%, rgba(124,58,237,0.3) 0%, transparent 70%),
-      radial-gradient(ellipse 40% 40% at 80% 80%, rgba(56,189,248,0.15) 0%, transparent 60%),
-      radial-gradient(ellipse 40% 40% at 20% 60%, rgba(52,211,153,0.1) 0%, transparent 60%);
-  }
-  .hero-grid {
-    position: absolute; inset: 0; opacity: 0.04;
-    background-image: linear-gradient(rgba(255,255,255,0.5) 1px, transparent 1px),
-                      linear-gradient(90deg, rgba(255,255,255,0.5) 1px, transparent 1px);
-    background-size: 50px 50px;
-  }
-  .hero-content { position: relative; max-width: 750px; }
-  .hero-badge {
-    display: inline-flex; align-items: center; gap: 0.5rem;
-    padding: 0.4rem 1rem; border-radius: 50px;
-    background: rgba(124,58,237,0.15);
-    border: 1px solid rgba(124,58,237,0.3);
-    color: var(--primary-light); font-size: 0.85rem; font-weight: 600;
-    margin-bottom: 1.5rem;
-    animation: fadeInDown 0.6s ease both;
-  }
-  .hero-badge-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--accent2); animation: pulse 2s infinite; }
-  @keyframes pulse { 0%,100%{opacity:1}50%{opacity:0.4} }
+  .hero-sub { margin: 0 auto 2.5rem; }
+  .hero-actions { justify-content: center; }
+  .hero-stats-row { justify-content: center; }
 
-  .hero h1 {
-    font-size: clamp(2.5rem, 6vw, 4.5rem); font-weight: 900; line-height: 1.15;
-    margin-bottom: 1.5rem;
-    animation: fadeInUp 0.7s ease 0.1s both;
-  }
-  .hero h1 .gradient-text {
-    background: linear-gradient(135deg, #A78BFA, #38BDF8, #34D399);
-    -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
-  }
-  .hero p {
-    font-size: 1.1rem; color: var(--text-muted); max-width: 550px; margin: 0 auto 2.5rem;
-    animation: fadeInUp 0.7s ease 0.2s both;
-  }
-  .hero-actions {
-    display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap;
-    animation: fadeInUp 0.7s ease 0.3s both;
-  }
-  .btn-primary {
-    padding: 0.85rem 2rem; border-radius: 50px;
-    background: linear-gradient(135deg, var(--primary), #4F46E5);
-    color: white; text-decoration: none; font-size: 1rem; font-weight: 700;
-    transition: transform 0.2s, box-shadow 0.2s;
-    border: none; cursor: pointer;
-  }
-  .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 12px 35px rgba(124,58,237,0.45); }
-  .btn-ghost {
-    padding: 0.85rem 2rem; border-radius: 50px;
-    background: transparent; border: 1px solid var(--card-border);
-    color: var(--text); text-decoration: none; font-size: 1rem; font-weight: 600;
-    transition: background 0.2s, border-color 0.2s;
-  }
-  .btn-ghost:hover { background: var(--card); border-color: rgba(255,255,255,0.2); }
+  .features-grid { grid-template-columns: repeat(2, 1fr); }
 
-  .hero-stats {
-    display: flex; justify-content: center; gap: 3rem; margin-top: 4rem;
-    animation: fadeInUp 0.7s ease 0.4s both;
-  }
-  .stat { text-align: center; }
-  .stat-num { font-size: 1.8rem; font-weight: 900; color: var(--text); }
-  .stat-label { font-size: 0.8rem; color: var(--text-dim); }
+  .app-shell { grid-template-columns: 180px 1fr 240px; }
 
-  /* ===== SECTION COMMON ===== */
-  section { padding: 5rem 2rem; }
-  .container { max-width: 1100px; margin: 0 auto; }
-  .section-header { text-align: center; margin-bottom: 3.5rem; }
-  .section-tag {
-    display: inline-block; padding: 0.3rem 1rem; border-radius: 50px;
-    background: rgba(124,58,237,0.12); border: 1px solid rgba(124,58,237,0.25);
-    color: var(--primary-light); font-size: 0.8rem; font-weight: 600; margin-bottom: 1rem;
-  }
-  .section-header h2 { font-size: clamp(1.8rem, 4vw, 2.8rem); font-weight: 900; margin-bottom: 0.75rem; }
-  .section-header p { color: var(--text-muted); font-size: 1rem; max-width: 500px; margin: 0 auto; }
+  .footer-inner { grid-template-columns: 1fr 1fr; gap: 2rem; }
 
-  /* ===== FEATURES ===== */
-  .features { background: var(--bg2); }
-  .features-grid {
-    display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1.5rem;
+  .steps-wrapper {
+    grid-template-columns: 1fr;
+    max-width: 480px;
+    gap: 1rem;
   }
-  .feature-card {
-    padding: 1.75rem; border-radius: 16px;
-    background: var(--card); border: 1px solid var(--card-border);
-    transition: transform 0.2s, border-color 0.2s, box-shadow 0.2s;
-  }
-  .feature-card:hover {
-    transform: translateY(-4px); border-color: rgba(124,58,237,0.3);
-    box-shadow: 0 20px 50px rgba(0,0,0,0.3);
-  }
-  .feature-icon {
-    width: 52px; height: 52px; border-radius: 14px;
-    display: flex; align-items: center; justify-content: center;
-    font-size: 1.5rem; margin-bottom: 1.25rem;
-  }
-  .feature-card h3 { font-size: 1.1rem; font-weight: 700; margin-bottom: 0.5rem; }
-  .feature-card p { font-size: 0.88rem; color: var(--text-muted); line-height: 1.7; }
-  .feature-tag {
-    display: inline-block; margin-top: 1rem; padding: 0.2rem 0.6rem; border-radius: 6px;
-    font-size: 0.72rem; font-weight: 700;
-  }
+  .step-arrow { display: none; }
+}
 
-  /* ===== DASHBOARD MOCKUP ===== */
-  .dashboard-section { background: var(--bg); }
-  .dashboard-shell {
-    border-radius: 20px; overflow: hidden;
-    border: 1px solid var(--card-border);
-    box-shadow: 0 40px 100px rgba(0,0,0,0.6);
-    background: var(--bg3);
-    display: grid; grid-template-columns: 220px 1fr 300px; min-height: 560px;
-  }
+/* ============================================================
+   RESPONSIVE — MOBILE 768px
+   ============================================================ */
+@media (max-width: 768px) {
+  .nav-links,
+  .nav-cta { display: none; }
+  .nav-hamburger { display: flex; }
 
-  /* sidebar */
+  .hero { padding: 6rem 1rem 4rem; }
+  .hero h1 { font-size: 2.2rem; }
+  .hero-badge-float { display: none; }
+
+  .features-grid { grid-template-columns: 1fr; }
+
+  .browser-wrapper { border-radius: 12px; }
+  .app-shell {
+    grid-template-columns: 1fr;
+    min-height: unset;
+  }
   .db-sidebar {
-    background: rgba(0,0,0,0.3); border-left: 1px solid var(--card-border);
-    padding: 1.5rem;
+    display: none;
   }
-  .db-logo { font-size: 1.2rem; font-weight: 900; margin-bottom: 2rem;
-    background: linear-gradient(135deg, #8B5CF6, #38BDF8);
-    -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
-  }
-  .db-nav-item {
-    display: flex; align-items: center; gap: 0.6rem;
-    padding: 0.6rem 0.75rem; border-radius: 10px; font-size: 0.85rem;
-    color: var(--text-muted); cursor: pointer; margin-bottom: 0.25rem;
-    transition: all 0.15s;
-  }
-  .db-nav-item.active { background: rgba(124,58,237,0.2); color: var(--primary-light); }
-  .db-nav-item:hover:not(.active) { background: rgba(255,255,255,0.04); color: var(--text); }
-  .db-nav-icon { font-size: 1rem; }
-  .db-divider { height: 1px; background: var(--card-border); margin: 1rem 0; }
-  .db-streak {
-    margin-top: auto; padding: 0.85rem; border-radius: 12px;
-    background: linear-gradient(135deg, rgba(124,58,237,0.2), rgba(56,189,248,0.1));
-    border: 1px solid rgba(124,58,237,0.2); text-align: center; margin-top: 2rem;
-  }
-  .db-streak-num { font-size: 1.6rem; font-weight: 900; color: #FBBF24; }
-  .db-streak-label { font-size: 0.72rem; color: var(--text-muted); }
-
-  /* main */
-  .db-main { padding: 1.5rem; }
-  .db-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 1.5rem; }
-  .db-greeting h3 { font-size: 1rem; font-weight: 700; }
-  .db-greeting p { font-size: 0.78rem; color: var(--text-muted); }
-  .db-date { font-size: 0.75rem; color: var(--text-dim); }
-
-  .db-stats-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.75rem; margin-bottom: 1.25rem; }
-  .db-stat-card {
-    padding: 0.85rem; border-radius: 12px;
-    background: var(--card); border: 1px solid var(--card-border);
-  }
-  .db-stat-card .label { font-size: 0.7rem; color: var(--text-dim); margin-bottom: 0.3rem; }
-  .db-stat-card .value { font-size: 1.3rem; font-weight: 900; }
-  .db-stat-card .sub { font-size: 0.68rem; color: var(--text-muted); }
-
-  .db-plan-label { font-size: 0.8rem; font-weight: 700; margin-bottom: 0.75rem; color: var(--text-muted); }
-  .db-plan-item {
-    display: flex; align-items: center; gap: 0.75rem;
-    padding: 0.6rem 0.85rem; border-radius: 10px; margin-bottom: 0.4rem;
-    background: var(--card); border: 1px solid var(--card-border); font-size: 0.82rem;
-  }
-  .db-plan-item.done { opacity: 0.5; }
-  .db-plan-item.done .plan-title { text-decoration: line-through; }
-  .db-plan-check { width: 18px; height: 18px; border-radius: 50%; flex-shrink: 0; display:flex;align-items:center;justify-content:center;font-size:0.65rem; }
-  .db-plan-check.done-c { background: var(--accent2); color: #000; }
-  .db-plan-check.todo-c { border: 2px solid var(--card-border); }
-  .db-plan-check.active-c { background: var(--primary); color:#fff; animation: pulse 1.5s infinite; }
-  .plan-title { flex: 1; }
-  .plan-time { font-size: 0.7rem; color: var(--text-dim); }
-
-  /* right panel - AI chat */
-  .db-chat { border-right: 1px solid var(--card-border); padding: 1.25rem; display: flex; flex-direction: column; }
-  .db-chat-header { font-size: 0.85rem; font-weight: 700; margin-bottom: 1rem; display: flex; align-items: center; gap: 0.5rem; }
-  .ai-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--accent2); animation: pulse 2s infinite; }
-  .chat-msg { padding: 0.65rem 0.85rem; border-radius: 12px; font-size: 0.78rem; line-height: 1.6; margin-bottom: 0.5rem; max-width: 90%; }
-  .chat-msg.ai { background: rgba(124,58,237,0.15); border: 1px solid rgba(124,58,237,0.2); color: var(--text); }
-  .chat-msg.user { background: rgba(56,189,248,0.1); border: 1px solid rgba(56,189,248,0.2); margin-right: auto; margin-left: 0; color: var(--text-muted); }
-  .chat-input-area { margin-top: auto; display: flex; gap: 0.5rem; }
-  .chat-input {
-    flex: 1; padding: 0.5rem 0.85rem; border-radius: 50px;
-    background: var(--card); border: 1px solid var(--card-border);
-    color: var(--text-muted); font-family: 'Cairo', sans-serif; font-size: 0.78rem;
-    outline: none;
-  }
-  .chat-send {
-    width: 32px; height: 32px; border-radius: 50%;
-    background: linear-gradient(135deg, var(--primary), #4F46E5);
-    border: none; color: white; cursor: pointer; display: flex; align-items: center; justify-content: center; font-size: 0.75rem;
+  .db-chat {
+    border-right: none;
+    border-top: 1px solid var(--border);
+    min-height: 360px;
   }
 
-  /* flashcard widget */
-  .db-flashcard {
-    margin-top: 1rem; padding: 1rem; border-radius: 12px;
-    background: linear-gradient(135deg, rgba(124,58,237,0.15), rgba(56,189,248,0.08));
-    border: 1px solid rgba(124,58,237,0.25);
-  }
-  .db-flashcard-label { font-size: 0.72rem; color: var(--primary-light); font-weight: 700; margin-bottom: 0.6rem; }
-  .db-flashcard-q { font-size: 0.82rem; font-weight: 600; margin-bottom: 0.5rem; }
-  .db-flashcard-hint { font-size: 0.72rem; color: var(--text-muted); }
-  .fc-actions { display: flex; gap: 0.5rem; margin-top: 0.75rem; }
-  .fc-btn { flex: 1; padding: 0.35rem; border-radius: 8px; border: none; font-family: 'Cairo',sans-serif; font-size: 0.72rem; font-weight: 700; cursor: pointer; }
-  .fc-easy { background: rgba(52,211,153,0.2); color: var(--accent2); }
-  .fc-hard { background: rgba(251,146,60,0.2); color: #FB923C; }
-  .fc-again { background: rgba(248,113,113,0.2); color: #F87171; }
+  .steps-wrapper { grid-template-columns: 1fr; gap: 1rem; }
+  .step-arrow { display: none; }
 
-  /* ===== HOW IT WORKS ===== */
-  .how { background: var(--bg2); }
-  .steps-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 2rem; }
-  .step {
-    text-align: center; padding: 2rem;
-    border-radius: 16px; background: var(--card); border: 1px solid var(--card-border);
-    position: relative;
-  }
-  .step-num {
-    width: 48px; height: 48px; border-radius: 50%;
-    background: linear-gradient(135deg, var(--primary), #4F46E5);
-    color: white; font-size: 1.3rem; font-weight: 900;
-    display: flex; align-items: center; justify-content: center;
-    margin: 0 auto 1.25rem;
-  }
-  .step h3 { font-size: 1.05rem; font-weight: 700; margin-bottom: 0.5rem; }
-  .step p { font-size: 0.85rem; color: var(--text-muted); }
+  .footer-inner { grid-template-columns: 1fr; gap: 2rem; }
+  .footer-bottom { flex-direction: column; text-align: center; }
+  .footer-bottom-links { justify-content: center; }
 
-  /* ===== CTA ===== */
-  .cta-section {
-    text-align: center; padding: 6rem 2rem;
-    background: radial-gradient(ellipse 80% 60% at 50% 50%, rgba(124,58,237,0.2) 0%, transparent 70%);
-  }
-  .cta-section h2 { font-size: clamp(2rem, 5vw, 3.5rem); font-weight: 900; margin-bottom: 1rem; }
-  .cta-section p { color: var(--text-muted); font-size: 1rem; margin-bottom: 2rem; }
+  section { padding: 70px 1rem; }
+  .features-section,
+  .dashboard-section,
+  .how-section,
+  .cta-section { padding: 70px 1rem; }
+}
 
-  /* ===== COMPARISON ===== */
-  .compare { background: var(--bg); }
-  .compare-table { border-radius: 16px; overflow: hidden; border: 1px solid var(--card-border); }
-  .compare-row {
-    display: grid; grid-template-columns: 1fr repeat(4, 120px);
-    border-bottom: 1px solid var(--card-border);
-  }
-  .compare-row:last-child { border-bottom: none; }
-  .compare-cell {
-    padding: 0.9rem 1.25rem; font-size: 0.85rem;
-    display: flex; align-items: center; justify-content: center;
-  }
-  .compare-cell:first-child { justify-content: flex-end; font-weight: 600; }
-  .compare-row.header { background: rgba(124,58,237,0.1); }
-  .compare-row.header .compare-cell { font-weight: 700; font-size: 0.8rem; color: var(--text-muted); }
-  .compare-row.header .compare-cell.highlight { color: var(--primary-light); }
-  .compare-row.zekra { background: rgba(124,58,237,0.05); }
-  .check { color: var(--accent2); font-size: 1rem; }
-  .cross { color: var(--text-dim); font-size: 0.9rem; }
-  .partial { color: #FBBF24; font-size: 0.8rem; }
-
-  /* ===== FOOTER ===== */
-  footer {
-    padding: 2rem; text-align: center;
-    border-top: 1px solid var(--card-border);
-    color: var(--text-dim); font-size: 0.82rem;
-  }
-
-  /* ===== ANIMATIONS ===== */
-  @keyframes fadeInDown {
-    from { opacity: 0; transform: translateY(-15px); }
-    to { opacity: 1; transform: translateY(0); }
-  }
-  @keyframes fadeInUp {
-    from { opacity: 0; transform: translateY(20px); }
-    to { opacity: 1; transform: translateY(0); }
-  }
-
-  /* ===== PROGRESS RING ===== */
-  .progress-rings { display: flex; gap: 0.75rem; margin-bottom: 1rem; }
-  .ring-wrap { text-align: center; }
-  .ring-label { font-size: 0.65rem; color: var(--text-dim); margin-top: 0.3rem; }
-  svg.ring { transform: rotate(-90deg); }
-  .ring-bg { fill: none; stroke: rgba(255,255,255,0.06); stroke-width: 4; }
-  .ring-fill { fill: none; stroke-width: 4; stroke-linecap: round; }
-  .ring-text { font-size: 8px; font-family: 'Cairo',sans-serif; font-weight: 700; fill: var(--text); transform: rotate(90deg); transform-origin: center; }
 </style>
 </head>
 <body>
 
-<!-- NAV -->
-<nav>
-  <div class="nav-logo">ذاكرة</div>
+<!-- ============================================================
+     NAVIGATION
+     ============================================================ -->
+<nav class="nav" id="top">
+  <a href="#" class="nav-logo">
+    <!-- Brain + Sparkle SVG icon -->
+    <svg viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <linearGradient id="ng1" x1="0" y1="0" x2="40" y2="40" gradientUnits="userSpaceOnUse">
+          <stop offset="0%" stop-color="#A78BFA"/>
+          <stop offset="100%" stop-color="#38BDF8"/>
+        </linearGradient>
+      </defs>
+      <circle cx="20" cy="20" r="18" fill="url(#ng1)" opacity="0.18"/>
+      <path d="M14 24c0-3.314 2.686-6 6-6s6 2.686 6 6" stroke="url(#ng1)" stroke-width="2" stroke-linecap="round"/>
+      <path d="M20 18v-4M16 20l-2.5-2.5M24 20l2.5-2.5" stroke="url(#ng1)" stroke-width="2" stroke-linecap="round"/>
+      <circle cx="20" cy="18" r="2" fill="url(#ng1)"/>
+      <path d="M28 12l1.5-1.5M12 12L10.5 10.5M28 28l1.5 1.5M12 28l-1.5 1.5" stroke="#A78BFA" stroke-width="1.5" stroke-linecap="round" opacity="0.6"/>
+      <circle cx="32" cy="10" r="1.2" fill="#38BDF8" opacity="0.8"/>
+      <circle cx="8" cy="10" r="1" fill="#A78BFA" opacity="0.7"/>
+      <circle cx="32" cy="30" r="0.8" fill="#34D399" opacity="0.8"/>
+    </svg>
+    <span class="nav-logo-text">ذاكرة | Zekra</span>
+  </a>
+
   <ul class="nav-links">
     <li><a href="#features">المميزات</a></li>
+    <li><a href="#how">كيف يعمل</a></li>
     <li><a href="#dashboard">لوحة التحكم</a></li>
-    <li><a href="#how">كيف تعمل</a></li>
-    <li><a href="#compare">مقارنة</a></li>
+    <li><a href="#cta">الأسعار</a></li>
   </ul>
-  <a href="#cta" class="nav-cta">ابدأ مجاناً</a>
+
+  <div class="nav-right">
+    <a href="#cta" class="nav-cta">ابدأ مجاناً</a>
+    <div class="nav-hamburger" role="button" aria-label="القائمة">
+      <span></span><span></span><span></span>
+    </div>
+  </div>
 </nav>
 
-<!-- HERO -->
-<section class="hero">
-  <div class="hero-bg"></div>
+
+<!-- ============================================================
+     HERO SECTION
+     ============================================================ -->
+<section class="hero" id="hero">
+  <!-- Animated background blobs -->
+  <div class="hero-blob hero-blob-1"></div>
+  <div class="hero-blob hero-blob-2"></div>
+  <div class="hero-blob hero-blob-3"></div>
+  <!-- Grid overlay -->
   <div class="hero-grid"></div>
-  <div class="hero-content">
-    <div class="hero-badge">
-      <span class="hero-badge-dot"></span>
-      مدعومة بالذكاء الاصطناعي · الجيل القادم من المذاكرة
+
+  <div class="hero-inner">
+    <!-- Text side (RTL: right of screen) -->
+    <div class="hero-text">
+      <div class="hero-badge">
+        <span class="hero-badge-dot"></span>
+        مدعومة بأحدث نماذج الذكاء الاصطناعي
+      </div>
+
+      <h1>
+        ذاكِر بذكاء.<br>
+        <span class="gradient-text">تفوّق بثقة.</span>
+      </h1>
+
+      <p class="hero-sub">
+        منصة ذاكرة تستخدم الذكاء الاصطناعي لتخصيص رحلة تعلمك — من البطاقات الذكية إلى خطط المذاكرة والاختبارات التكيفية.
+      </p>
+
+      <div class="hero-actions">
+        <a href="#cta" class="btn-primary">ابدأ مجاناً ←</a>
+        <a href="#dashboard" class="btn-ghost">شاهد العرض ▸</a>
+      </div>
+
+      <div class="hero-stats-row">
+        <div class="hero-stat">
+          <span class="hero-stat-num">+10,000</span>
+          <span class="hero-stat-label">طالب نشط</span>
+        </div>
+        <div class="hero-stat">
+          <span class="hero-stat-num">+40%</span>
+          <span class="hero-stat-label">تحسّن في الاحتفاظ</span>
+        </div>
+        <div class="hero-stat">
+          <span class="hero-stat-num">3×</span>
+          <span class="hero-stat-label">أسرع في المراجعة</span>
+        </div>
+      </div>
     </div>
-    <h1>
-      مش بس كورسات —<br>
-      <span class="gradient-text">الذكاء الاصطناعي يذاكر معاك</span>
-    </h1>
-    <p>منصة تحوّل أي محتوى إلى جلسة مذاكرة تفاعلية. بطاقات ذكية، اختبارات تكيفية، وخطة شخصية كاملة.</p>
-    <div class="hero-actions">
-      <a href="#" class="btn-primary">🚀 ابدأ مجاناً الآن</a>
-      <a href="#dashboard" class="btn-ghost">شوف كيف تشتغل</a>
-    </div>
-    <div class="hero-stats">
-      <div class="stat"><div class="stat-num">+40%</div><div class="stat-label">تحسّن في الاحتفاظ بالمعلومات</div></div>
-      <div class="stat"><div class="stat-num">3×</div><div class="stat-label">أسرع في المراجعة</div></div>
-      <div class="stat"><div class="stat-num">12k+</div><div class="stat-label">طالب نشط</div></div>
+
+    <!-- Visual side (RTL: left of screen) -->
+    <div class="hero-visual">
+      <!-- Floating sparkle decorations -->
+      <span class="hero-sparkle hs-1">✦</span>
+      <span class="hero-sparkle hs-2">✦</span>
+      <span class="hero-sparkle hs-3">✦</span>
+
+      <!-- Floating stat badges -->
+      <div class="hero-badge-float hbf-1">🔥 14 يوم متواصل</div>
+      <div class="hero-badge-float hbf-2">🃏 23 بطاقة للمراجعة</div>
+      <div class="hero-badge-float hbf-3">🎯 78% هدف الأسبوع</div>
+
+      <!-- Main glassmorphism flashcard -->
+      <div class="hero-card-main">
+        <div class="hc-header">
+          <div class="hc-label">
+            <span class="hc-dot"></span>
+            بطاقة مراجعة ذكية
+          </div>
+          <span class="hc-subject">الفيزياء · الفصل ٢</span>
+        </div>
+
+        <div class="hc-question">ما هو قانون نيوتن الثاني؟</div>
+
+        <div class="hc-divider"></div>
+
+        <div class="hc-answer">F = ma</div>
+
+        <p style="font-size:0.78rem; color:var(--text-muted); margin-bottom:1rem; line-height:1.6;">
+          القوة تساوي الكتلة مضروبة في التسارع. القوة بالنيوتن، الكتلة بالكيلوغرام، التسارع بالمتر/ثانية².
+        </p>
+
+        <div class="hc-actions">
+          <button class="hc-btn hc-btn-yes">أعرفها ✓</button>
+          <button class="hc-btn hc-btn-no">راجع مرة أخرى ↺</button>
+        </div>
+
+        <div class="hc-progress">
+          <div class="hc-progress-bar"></div>
+        </div>
+        <div class="hc-footer">
+          <span>البطاقة 12 من 20</span>
+          <span>دقيقتان متبقيتان</span>
+        </div>
+      </div>
     </div>
   </div>
 </section>
 
-<!-- FEATURES -->
-<section class="features" id="features">
+
+<!-- ============================================================
+     FEATURES SECTION
+     ============================================================ -->
+<section class="features-section" id="features">
   <div class="container">
     <div class="section-header">
       <span class="section-tag">المميزات الأساسية</span>
-      <h2>كل أدوات المذاكرة في مكان واحد</h2>
-      <p>منصة متكاملة تغطي كل مراحل الدراسة من الفهم للمراجعة للاختبار</p>
+      <h2>كل ما تحتاجه <span class="gradient-text">لتتفوق</span></h2>
+      <p>ستة أدوات مدعومة بالذكاء الاصطناعي صُممت خصيصاً للطالب العربي</p>
     </div>
+
     <div class="features-grid">
 
-      <div class="feature-card">
-        <div class="feature-icon" style="background:rgba(124,58,237,0.15)">🤖</div>
-        <h3>المحاضر الذكي</h3>
-        <p>حمّل ملفاتك وسلايدزك، والـ AI يتعلّمها ويجاوب على أي سؤال بناءً على محتواها مباشرةً.</p>
-        <span class="feature-tag" style="background:rgba(124,58,237,0.15);color:#A78BFA">متاح الآن</span>
+      <!-- Card 1: محاضر AI -->
+      <div class="feature-card" style="animation-delay:0.05s">
+        <div class="feature-icon-wrap fi-purple">
+          <span>🤖</span>
+        </div>
+        <h3>محاضر AI</h3>
+        <p>تحدث مع مساعدك الذكي عن أي موضوع تدرسه واحصل على شرح فوري وتفاعلي يُبنى على محتواك الخاص.</p>
       </div>
 
-      <div class="feature-card">
-        <div class="feature-icon" style="background:rgba(56,189,248,0.12)">🃏</div>
-        <h3>بطاقات التكرار المتباعد</h3>
-        <p>الـ AI يولّد بطاقات ذكية من المحتوى تلقائياً بنظام Spaced Repetition يحدد توقيت المراجعة بالظبط.</p>
-        <span class="feature-tag" style="background:rgba(56,189,248,0.12);color:#38BDF8">متاح الآن</span>
+      <!-- Card 2: بطاقات ذكية -->
+      <div class="feature-card" style="animation-delay:0.1s">
+        <div class="feature-icon-wrap fi-blue">
+          <span>🃏</span>
+        </div>
+        <h3>بطاقات ذكية</h3>
+        <p>بطاقات مراجعة تُولَّد تلقائياً بتقنية التكرار المتباعد لترسيخ المعلومات وتقليل الوقت المطلوب للحفظ.</p>
       </div>
 
-      <div class="feature-card">
-        <div class="feature-icon" style="background:rgba(52,211,153,0.12)">📅</div>
-        <h3>خطة المذاكرة الشخصية</h3>
-        <p>حدّد تاريخ امتحانك والمواد، وذاكرة تبني جدول يومي محسوب بناءً على مستواك ووقتك المتاح.</p>
-        <span class="feature-tag" style="background:rgba(52,211,153,0.12);color:#34D399">متاح الآن</span>
+      <!-- Card 3: خطة مذاكرة -->
+      <div class="feature-card" style="animation-delay:0.15s">
+        <div class="feature-icon-wrap fi-green">
+          <span>📅</span>
+        </div>
+        <h3>خطة مذاكرة</h3>
+        <p>جدول مذاكرة مخصص يتكيف مع وقتك وأهدافك وأسلوب تعلمك — يتحدث يومياً بناءً على أدائك الفعلي.</p>
       </div>
 
-      <div class="feature-card">
-        <div class="feature-icon" style="background:rgba(251,146,60,0.12)">🎯</div>
-        <h3>الاختبارات التكيفية</h3>
-        <p>أسئلة تتغير صعوبتها بناءً على أداءك — لو ضعيف في موضوع بيركّز عليه أكتر تلقائياً.</p>
-        <span class="feature-tag" style="background:rgba(251,146,60,0.12);color:#FB923C">قريباً</span>
+      <!-- Card 4: اختبارات تكيفية -->
+      <div class="feature-card" style="animation-delay:0.2s">
+        <div class="feature-icon-wrap fi-orange">
+          <span>⚡</span>
+        </div>
+        <h3>اختبارات تكيفية</h3>
+        <p>أسئلة تتكيف مع مستواك تلقائياً لضمان التحدي المناسب دائماً — لا تبسيط مخل ولا صعوبة مُحبِطة.</p>
       </div>
 
-      <div class="feature-card">
-        <div class="feature-icon" style="background:rgba(248,113,113,0.12)">📊</div>
-        <h3>تحليل الأداء العميق</h3>
-        <p>مش بس نسبة — تعرف بالظبط فين نقاط ضعفك في أي مفهوم وإيه اللي محتاج تركّز عليه النهارده.</p>
-        <span class="feature-tag" style="background:rgba(248,113,113,0.12);color:#F87171">متاح الآن</span>
+      <!-- Card 5: تحليل الأداء -->
+      <div class="feature-card" style="animation-delay:0.25s">
+        <div class="feature-icon-wrap fi-red">
+          <span>📊</span>
+        </div>
+        <h3>تحليل الأداء</h3>
+        <p>تتبع تقدمك بتحليلات تفصيلية ومرئية تُظهر نقاط قوتك وما تحتاج تطويره في كل مادة وكل موضوع.</p>
       </div>
 
-      <div class="feature-card">
-        <div class="feature-icon" style="background:rgba(167,139,250,0.12)">🧠</div>
-        <h3>ملخصات وخرائط ذهنية</h3>
-        <p>الـ AI يولّد ملخصات ذكية وخرائط ذهنية من أي محتوى تحمّله لتساعدك على رؤية الصورة الكاملة.</p>
-        <span class="feature-tag" style="background:rgba(167,139,250,0.12);color:#A78BFA">قريباً</span>
+      <!-- Card 6: رفع المحتوى -->
+      <div class="feature-card" style="animation-delay:0.3s">
+        <div class="feature-icon-wrap fi-violet">
+          <span>📎</span>
+        </div>
+        <h3>رفع المحتوى</h3>
+        <p>ارفع ملفات PDF وملاحظاتك وسيحوّلها الذكاء الاصطناعي إلى مواد مراجعة تفاعلية جاهزة للاستخدام.</p>
       </div>
 
     </div>
   </div>
 </section>
 
-<!-- DASHBOARD MOCKUP -->
+
+<!-- ============================================================
+     DASHBOARD PREVIEW MOCKUP
+     ============================================================ -->
 <section class="dashboard-section" id="dashboard">
   <div class="container">
     <div class="section-header">
       <span class="section-tag">لوحة التحكم</span>
-      <h2>كل شيء في نظرة واحدة</h2>
-      <p>واجهة مصممة لتبقى في التدفق وتذاكر أكتر وتتشتت أقل</p>
+      <h2>كل شيء في <span class="gradient-text">نظرة واحدة</span></h2>
+      <p>واجهة مصممة لتبقى في التدفق — تذاكر أكثر وتتشتت أقل</p>
     </div>
 
-    <div class="dashboard-shell">
-      <!-- Sidebar -->
-      <div class="db-sidebar">
-        <div class="db-logo">ذاكرة ✦</div>
-        <div class="db-nav-item active"><span class="db-nav-icon">🏠</span> الرئيسية</div>
-        <div class="db-nav-item"><span class="db-nav-icon">🃏</span> بطاقاتي</div>
-        <div class="db-nav-item"><span class="db-nav-icon">📁</span> المواد</div>
-        <div class="db-nav-item"><span class="db-nav-icon">🎯</span> الاختبارات</div>
-        <div class="db-nav-item"><span class="db-nav-icon">📊</span> تقاريري</div>
-        <div class="db-divider"></div>
-        <div class="db-nav-item"><span class="db-nav-icon">⚙️</span> الإعدادات</div>
-        <div class="db-streak">
-          <div class="db-streak-num">🔥 14</div>
-          <div class="db-streak-label">يوم متواصل</div>
+    <!-- Browser chrome wrapper -->
+    <div class="browser-wrapper">
+
+      <!-- Browser top chrome bar -->
+      <div class="browser-chrome">
+        <div class="browser-dots">
+          <div class="browser-dot bd-red"></div>
+          <div class="browser-dot bd-yellow"></div>
+          <div class="browser-dot bd-green"></div>
         </div>
+        <div class="browser-url-bar">
+          <div class="browser-url-icon"></div>
+          <span>app.zekra.io/dashboard</span>
+        </div>
+        <div style="width:60px"></div>
       </div>
 
-      <!-- Main Content -->
-      <div class="db-main">
-        <div class="db-header">
-          <div class="db-greeting">
-            <h3>صباح الخير، أحمد 👋</h3>
-            <p>عندك 23 بطاقة محتاجة مراجعة النهارده</p>
+      <!-- App Shell -->
+      <div class="app-shell">
+
+        <!-- Left Sidebar -->
+        <div class="db-sidebar">
+          <div class="db-logo">ذاكرة ✦</div>
+
+          <nav class="db-nav">
+            <div class="db-nav-item active">
+              <span class="ni-icon">🏠</span>
+              لوحة التحكم
+            </div>
+            <div class="db-nav-item">
+              <span class="ni-icon">🤖</span>
+              المحاضر AI
+            </div>
+            <div class="db-nav-item">
+              <span class="ni-icon">🃏</span>
+              البطاقات الذكية
+            </div>
+            <div class="db-nav-item">
+              <span class="ni-icon">📅</span>
+              خطتي
+            </div>
+            <div class="db-nav-item">
+              <span class="ni-icon">⚡</span>
+              الاختبارات
+            </div>
+            <div class="db-nav-item">
+              <span class="ni-icon">📊</span>
+              تقاريري
+            </div>
+
+            <div class="db-divider-line"></div>
+
+            <div class="db-nav-item">
+              <span class="ni-icon">⚙️</span>
+              الإعدادات
+            </div>
+          </nav>
+
+          <!-- User at bottom -->
+          <div class="db-user">
+            <div class="db-avatar">أ.ش</div>
+            <div>
+              <div class="db-user-name">أحمد الشمري</div>
+              <div class="db-user-role">طالب جامعي</div>
+            </div>
           </div>
-          <div class="db-date">الجمعة، 13 يونيو 2026</div>
         </div>
 
-        <div class="db-stats-row">
-          <div class="db-stat-card">
-            <div class="label">بطاقات النهارده</div>
-            <div class="value" style="color:#38BDF8">23</div>
-            <div class="sub">↓ 5 من امبارح</div>
-          </div>
-          <div class="db-stat-card">
-            <div class="label">هدف الأسبوع</div>
-            <div class="value" style="color:#34D399">78%</div>
-            <div class="sub">39/50 دقيقة</div>
-          </div>
-          <div class="db-stat-card">
-            <div class="label">درجة التحكم</div>
-            <div class="value" style="color:#A78BFA">64%</div>
-            <div class="sub">↑ 8% هذا الأسبوع</div>
-          </div>
-        </div>
+        <!-- Main Content Panel -->
+        <div class="db-main">
 
-        <div class="db-plan-label">📋 خطة اليوم</div>
-        <div class="db-plan-item done">
-          <div class="db-plan-check done-c">✓</div>
-          <span class="plan-title">مراجعة الفصل 3 — شبكات الحاسوب</span>
-          <span class="plan-time">20 دق</span>
-        </div>
-        <div class="db-plan-item done">
-          <div class="db-plan-check done-c">✓</div>
-          <span class="plan-title">بطاقات OSI Model</span>
-          <span class="plan-time">15 دق</span>
-        </div>
-        <div class="db-plan-item" style="border-color:rgba(124,58,237,0.3)">
-          <div class="db-plan-check active-c">▶</div>
-          <span class="plan-title" style="color:var(--text)"><strong>اختبار: TCP/IP Protocols</strong></span>
-          <span class="plan-time" style="color:var(--primary-light)">الآن</span>
-        </div>
-        <div class="db-plan-item">
-          <div class="db-plan-check todo-c"></div>
-          <span class="plan-title">ملخص الفصل 4</span>
-          <span class="plan-time">25 دق</span>
-        </div>
-
-        <div class="db-flashcard">
-          <div class="db-flashcard-label">🃏 بطاقة سريعة</div>
-          <div class="db-flashcard-q">ما الفرق بين TCP و UDP؟</div>
-          <div class="db-flashcard-hint">اضغط لإظهار الإجابة · من مادة: شبكات الحاسوب</div>
-          <div class="fc-actions">
-            <button class="fc-btn fc-easy">سهلة 😊</button>
-            <button class="fc-btn fc-hard">صعبة 🤔</button>
-            <button class="fc-btn fc-again">مجدداً 🔄</button>
+          <!-- Greeting row -->
+          <div class="db-greeting-row">
+            <div class="db-greeting">
+              <h3>أهلاً أحمد! 👋</h3>
+              <p>يومك الدراسي:</p>
+            </div>
+            <div class="db-top-date">السبت، 13 يونيو 2026</div>
           </div>
-        </div>
-      </div>
 
-      <!-- AI Chat -->
-      <div class="db-chat">
-        <div class="db-chat-header">
-          <span class="ai-dot"></span>
-          المحاضر الذكي
-        </div>
-        <div class="chat-msg ai">أهلاً أحمد! أنا جاهز أساعدك في مادة الشبكات النهارده. عندك أسئلة؟ 🎓</div>
-        <div class="chat-msg user">اشرح لي الفرق بين TCP و UDP بمثال بسيط</div>
-        <div class="chat-msg ai">
-          <strong>TCP</strong> زي تسليم طرد مع توقيع — مضمون يوصل وبالترتيب.<br><br>
-          <strong>UDP</strong> زي إذاعة راديو — بيبعت بسرعة لكن مش مضمون يوصل.<br><br>
-          استخدم TCP في المواقع والإيميل، و UDP في الألعاب والفيديو المباشر. ✅
-        </div>
-        <div class="chat-msg user">وإيه هو الـ handshake بتاع TCP؟</div>
-        <div class="chat-msg ai">هو الـ 3-way handshake:<br>
-          1️⃣ Client بيبعت SYN<br>
-          2️⃣ Server بيرد SYN-ACK<br>
-          3️⃣ Client بيأكد ACK<br>
-          وبكده الاتصال اتأسس! 🤝
-        </div>
-        <div class="chat-input-area">
-          <input class="chat-input" placeholder="اسأل عن أي حاجة في مادتك..." />
-          <button class="chat-send">↑</button>
-        </div>
-      </div>
-    </div>
+          <!-- Stats row -->
+          <div class="db-stats-grid">
+            <div class="db-stat-card">
+              <div class="db-stat-label">أيام متواصلة</div>
+              <div class="db-stat-value" style="color:#FBBF24">🔥 14 يوم</div>
+              <div class="db-stat-sub">ممتاز! استمر</div>
+            </div>
+            <div class="db-stat-card">
+              <div class="db-stat-label">للمراجعة اليوم</div>
+              <div class="db-stat-value" style="color:var(--accent)">23 بطاقة</div>
+              <div class="db-stat-sub">↓ 5 من امبارح</div>
+            </div>
+            <div class="db-stat-card">
+              <div class="db-stat-label">هدف الأسبوع</div>
+              <div class="db-stat-value" style="color:var(--accent2)">78%</div>
+              <div class="db-stat-sub">39 من 50 دقيقة</div>
+              <div class="db-stat-bar">
+                <div class="db-stat-bar-fill"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Timeline — خطة اليوم -->
+          <div>
+            <div class="db-section-label">📋 خطة اليوم</div>
+            <div class="timeline">
+              <div class="timeline-item tl-done">
+                <div class="tl-icon done-ic">✓</div>
+                <span class="tl-time">09:00</span>
+                <span class="tl-title">مراجعة الفصل الثالث</span>
+                <span class="tl-badge badge-done">مكتمل</span>
+              </div>
+              <div class="timeline-item tl-active">
+                <div class="tl-icon active-ic">▶</div>
+                <span class="tl-time">11:00</span>
+                <span class="tl-title">بطاقات الرياضيات</span>
+                <span class="tl-badge badge-active">جارٍ</span>
+              </div>
+              <div class="timeline-item">
+                <div class="tl-icon todo-ic"></div>
+                <span class="tl-time">14:00</span>
+                <span class="tl-title">اختبار تكيفي — الفيزياء</span>
+              </div>
+              <div class="timeline-item">
+                <div class="tl-icon todo-ic"></div>
+                <span class="tl-time">16:00</span>
+                <span class="tl-title">محاضر AI — الكيمياء</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Progress rings -->
+          <div>
+            <div class="db-section-label">📈 نسبة الإتقان</div>
+            <div class="progress-rings-row">
+
+              <!-- Riyathiyat 85% -->
+              <div class="ring-item">
+                <svg width="64" height="64" viewBox="0 0 64 64">
+                  <circle class="ring-bg" cx="32" cy="32" r="26"/>
+                  <!-- circumference = 2πr ≈ 163.4, 85% = 138.9 -->
+                  <circle class="ring-fill" cx="32" cy="32" r="26"
+                    stroke="#8B5CF6"
+                    stroke-dasharray="163.4"
+                    stroke-dashoffset="24.5"/>
+                  <text x="32" y="36" text-anchor="middle"
+                    style="fill:var(--text);font-size:9px;font-family:Cairo,sans-serif;font-weight:900;transform:rotate(90deg);transform-origin:50% 50%;">
+                    85%
+                  </text>
+                </svg>
+                <div class="ring-label-text">الرياضيات</div>
+              </div>
+
+              <!-- Fizya' 62% -->
+              <div class="ring-item">
+                <svg width="64" height="64" viewBox="0 0 64 64">
+                  <circle class="ring-bg" cx="32" cy="32" r="26"/>
+                  <!-- 62% = 101.3 dashoffset -->
+                  <circle class="ring-fill" cx="32" cy="32" r="26"
+                    stroke="#38BDF8"
+                    stroke-dasharray="163.4"
+                    stroke-dashoffset="62.1"/>
+                  <text x="32" y="36" text-anchor="middle"
+                    style="fill:var(--text);font-size:9px;font-family:Cairo,sans-serif;font-weight:900;transform:rotate(90deg);transform-origin:50% 50%;">
+                    62%
+                  </text>
+                </svg>
+                <div class="ring-label-text">الفيزياء</div>
+              </div>
+
+              <!-- Kimya 45% -->
+              <div class="ring-item">
+                <svg width="64" height="64" viewBox="0 0 64 64">
+                  <circle class="ring-bg" cx="32" cy="32" r="26"/>
+                  <!-- 45% = 89.9 dashoffset -->
+                  <circle class="ring-fill" cx="32" cy="32" r="26"
+                    stroke="#34D399"
+                    stroke-dasharray="163.4"
+                    stroke-dashoffset="89.9"/>
+                  <text x="32" y="36" text-anchor="middle"
+                    style="fill:var(--text);font-size:9px;font-family:Cairo,sans-serif;font-weight:900;transform:rotate(90deg);transform-origin:50% 50%;">
+                    45%
+                  </text>
+                </svg>
+                <div class="ring-label-text">الكيمياء</div>
+              </div>
+
+            </div>
+          </div>
+
+          <!-- Flashcard widget -->
+          <div class="flashcard-widget">
+            <div class="fw-header">
+              <div class="fw-label">🃏 بطاقة نشطة</div>
+              <div class="fw-count">12 / 23</div>
+            </div>
+            <div class="fw-question">ما هو قانون نيوتن الثاني؟</div>
+            <div class="fw-answer">F = ma</div>
+            <div class="fw-hint">القوة (N) = الكتلة (kg) × التسارع (m/s²)</div>
+            <div class="fw-actions">
+              <button class="fw-btn fw-yes">أعرفها ✓</button>
+              <button class="fw-btn fw-no">راجع مرة أخرى ↺</button>
+            </div>
+          </div>
+
+        </div><!-- /.db-main -->
+
+        <!-- Right Panel: AI Chat -->
+        <div class="db-chat">
+          <div class="chat-header">
+            <span class="chat-header-icon">🤖</span>
+            <div class="chat-header-info">
+              <div class="chat-header-title">محاضر AI</div>
+              <div class="chat-header-status">
+                <span class="status-dot"></span>
+                متصل الآن
+              </div>
+            </div>
+          </div>
+
+          <div class="chat-messages">
+            <div class="chat-bubble bubble-ai">
+              مرحباً أحمد! أنا هنا لمساعدتك في مراجعة مواد اليوم. بماذا تريد البدء؟ 🎓
+            </div>
+            <div class="chat-bubble bubble-user">
+              ما الفرق بين الطاقة الحركية والكامنة؟
+            </div>
+            <div class="chat-bubble bubble-ai">
+              <strong>الطاقة الحركية:</strong> طاقة الجسم أثناء حركته<br>
+              KE = ½mv²<br><br>
+              <strong>الطاقة الكامنة:</strong> طاقة مخزّنة بسبب الوضع<br>
+              PE = mgh<br><br>
+              مثال: كرة في الهواء لها طاقة كامنة، عند السقوط تتحول إلى حركية ⚡
+            </div>
+            <div class="chat-bubble bubble-user">
+              وكيف تتحول بينهما؟
+            </div>
+            <div class="chat-bubble bubble-ai">
+              بقانون حفظ الطاقة:<br>
+              KE + PE = ثابت<br><br>
+              عند السقوط: PE تنقص → KE تزيد<br>
+              مثل بندول الساعة: يتبادل الطاقتين باستمرار ✅
+            </div>
+          </div>
+
+          <div class="chat-input-row">
+            <input class="chat-input" type="text" placeholder="اسأل عن أي موضوع..." />
+            <button class="chat-send-btn">↑</button>
+          </div>
+        </div><!-- /.db-chat -->
+
+      </div><!-- /.app-shell -->
+    </div><!-- /.browser-wrapper -->
   </div>
 </section>
 
-<!-- HOW IT WORKS -->
-<section class="how" id="how">
+
+<!-- ============================================================
+     HOW IT WORKS
+     ============================================================ -->
+<section class="how-section" id="how">
   <div class="container">
     <div class="section-header">
-      <span class="section-tag">كيف تبدأ</span>
-      <h2>3 خطوات وانت شغّال</h2>
-      <p>مش محتاج تعمل حاجة معقدة، بس حمّل وابدأ</p>
+      <span class="section-tag">كيف يعمل</span>
+      <h2>ابدأ في <span class="gradient-text">3 خطوات فقط</span></h2>
+      <p>لا تعقيد ولا إعداد مطوّل — ارفع محتواك وابدأ المذاكرة فوراً</p>
     </div>
-    <div class="steps-grid">
-      <div class="step">
-        <div class="step-num">1</div>
-        <h3>حمّل محتواك</h3>
-        <p>PDF، سلايدز، ملاحظات، حتى صور — الـ AI يقرأها ويفهمها.</p>
+
+    <div class="steps-wrapper">
+
+      <!-- Step 1 -->
+      <div class="step-card" style="animation-delay:0.05s">
+        <div class="step-num-circle">١</div>
+        <div class="step-icon">📂</div>
+        <h3>ارفع محتواك</h3>
+        <p>ارفع ملفاتك ومحاضراتك وملاحظاتك بأي صيغة — PDF، صور، Word — الذكاء الاصطناعي يقرأ ويفهم كل شيء.</p>
       </div>
-      <div class="step">
-        <div class="step-num">2</div>
-        <h3>حدّد هدفك</h3>
-        <p>امتحان قادم؟ شهادة مهنية؟ تعلّم هواية؟ ذاكرة تبني خطة مناسبة.</p>
+
+      <!-- Arrow -->
+      <div class="step-arrow">
+        <svg width="40" height="24" viewBox="0 0 40 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M0 12H36M36 12L24 4M36 12L24 20" stroke="url(#arrow-grad)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+          <defs>
+            <linearGradient id="arrow-grad" x1="0" y1="12" x2="40" y2="12" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#6C35DE" stop-opacity="0.4"/>
+              <stop offset="100%" stop-color="#4F46E5" stop-opacity="0.8"/>
+            </linearGradient>
+          </defs>
+        </svg>
       </div>
-      <div class="step">
-        <div class="step-num">3</div>
-        <h3>اذاكر واتتبع</h3>
-        <p>بطاقات، اختبارات، محادثات مع الـ AI — كل شيء مبني على محتواك أنت.</p>
+
+      <!-- Step 2 -->
+      <div class="step-card" style="animation-delay:0.15s">
+        <div class="step-num-circle">٢</div>
+        <div class="step-icon">🧠</div>
+        <h3>ذاكِر بذكاء</h3>
+        <p>يحلل الذكاء الاصطناعي محتواك ويبني خطتك الشخصية — بطاقات ذكية، اختبارات، وجدول مذاكرة محسوب لأهدافك.</p>
       </div>
+
+      <!-- Arrow -->
+      <div class="step-arrow">
+        <svg width="40" height="24" viewBox="0 0 40 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M0 12H36M36 12L24 4M36 12L24 20" stroke="url(#arrow-grad2)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+          <defs>
+            <linearGradient id="arrow-grad2" x1="0" y1="12" x2="40" y2="12" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#4F46E5" stop-opacity="0.5"/>
+              <stop offset="100%" stop-color="#38BDF8" stop-opacity="0.9"/>
+            </linearGradient>
+          </defs>
+        </svg>
+      </div>
+
+      <!-- Step 3 -->
+      <div class="step-card" style="animation-delay:0.25s">
+        <div class="step-num-circle">٣</div>
+        <div class="step-icon">📈</div>
+        <h3>تتبع تقدمك</h3>
+        <p>راقب تحسنك يوماً بيوم وتكيّف خطتك معك تلقائياً — تحليلات تفصيلية تُظهر نقاط قوتك وما يحتاج مزيداً من الاهتمام.</p>
+      </div>
+
     </div>
   </div>
 </section>
 
-<!-- COMPARISON -->
-<section class="compare" id="compare">
-  <div class="container">
-    <div class="section-header">
-      <span class="section-tag">المقارنة</span>
-      <h2>ليه ذاكرة مختلفة؟</h2>
-      <p>مش منصة كورسات ولا مجرد أداة — منظومة مذاكرة متكاملة</p>
-    </div>
-    <div class="compare-table">
-      <div class="compare-row header">
-        <div class="compare-cell">الميزة</div>
-        <div class="compare-cell highlight">ذاكرة</div>
-        <div class="compare-cell">Coursera</div>
-        <div class="compare-cell">Anki</div>
-        <div class="compare-cell">ChatGPT</div>
-      </div>
-      <div class="compare-row zekra">
-        <div class="compare-cell">محتوى شخصي (ملفاتك)</div>
-        <div class="compare-cell"><span class="check">✓</span></div>
-        <div class="compare-cell"><span class="cross">✗</span></div>
-        <div class="compare-cell"><span class="partial">جزئياً</span></div>
-        <div class="compare-cell"><span class="check">✓</span></div>
-      </div>
-      <div class="compare-row">
-        <div class="compare-cell">Spaced Repetition ذكي</div>
-        <div class="compare-cell"><span class="check">✓</span></div>
-        <div class="compare-cell"><span class="cross">✗</span></div>
-        <div class="compare-cell"><span class="check">✓</span></div>
-        <div class="compare-cell"><span class="cross">✗</span></div>
-      </div>
-      <div class="compare-row zekra">
-        <div class="compare-cell">خطة مذاكرة شخصية</div>
-        <div class="compare-cell"><span class="check">✓</span></div>
-        <div class="compare-cell"><span class="partial">جزئياً</span></div>
-        <div class="compare-cell"><span class="cross">✗</span></div>
-        <div class="compare-cell"><span class="cross">✗</span></div>
-      </div>
-      <div class="compare-row">
-        <div class="compare-cell">اختبارات تكيفية</div>
-        <div class="compare-cell"><span class="check">✓</span></div>
-        <div class="compare-cell"><span class="partial">جزئياً</span></div>
-        <div class="compare-cell"><span class="cross">✗</span></div>
-        <div class="compare-cell"><span class="cross">✗</span></div>
-      </div>
-      <div class="compare-row zekra">
-        <div class="compare-cell">تتبع التقدم العميق</div>
-        <div class="compare-cell"><span class="check">✓</span></div>
-        <div class="compare-cell"><span class="check">✓</span></div>
-        <div class="compare-cell"><span class="partial">جزئياً</span></div>
-        <div class="compare-cell"><span class="cross">✗</span></div>
-      </div>
-      <div class="compare-row">
-        <div class="compare-cell">محاضر AI على محتواك</div>
-        <div class="compare-cell"><span class="check">✓</span></div>
-        <div class="compare-cell"><span class="cross">✗</span></div>
-        <div class="compare-cell"><span class="cross">✗</span></div>
-        <div class="compare-cell"><span class="partial">جزئياً</span></div>
-      </div>
-    </div>
-  </div>
-</section>
 
-<!-- CTA -->
+<!-- ============================================================
+     CTA SECTION
+     ============================================================ -->
 <section class="cta-section" id="cta">
-  <div class="container">
-    <h2>جاهز تغيّر طريقة مذاكرتك؟</h2>
-    <p>انضم لأكثر من 12,000 طالب ومحترف بيستخدموا ذاكرة كل يوم</p>
-    <a href="#" class="btn-primary" style="font-size:1.1rem;padding:1rem 2.5rem">🚀 ابدأ مجاناً — بدون بطاقة ائتمان</a>
+  <div class="cta-glow"></div>
+  <div class="cta-inner">
+    <span class="section-tag">انضم الآن</span>
+
+    <h2>
+      جاهز لتبدأ رحلتك<br>
+      <span class="gradient-text">نحو التفوق؟</span>
+    </h2>
+
+    <p class="cta-sub">انضم لأكثر من 10,000 طالب يستخدمون ذاكرة كل يوم ويحصلون على نتائج حقيقية</p>
+
+    <div class="cta-btn-wrap">
+      <a href="#" class="cta-main-btn">
+        ابدأ مجاناً الآن ←
+      </a>
+      <p class="cta-fine">لا يلزم بطاقة ائتمانية &nbsp;•&nbsp; مجاناً للأبد في الخطة الأساسية</p>
+    </div>
   </div>
 </section>
 
+
+<!-- ============================================================
+     FOOTER
+     ============================================================ -->
 <footer>
-  <p>© 2026 ذاكرة · منصة المذاكرة الذكية · صُنعت بـ 🧠 و ❤️ للطلاب العرب</p>
+  <div class="footer-inner">
+
+    <!-- Brand column -->
+    <div class="footer-brand">
+      <div class="footer-logo">ذاكرة | Zekra</div>
+      <p class="footer-tagline">ذاكِر بذكاء. تفوّق بثقة.</p>
+
+      <div class="footer-socials">
+        <!-- Twitter / X -->
+        <a href="#" class="social-link" aria-label="تويتر">
+          <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+            <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/>
+          </svg>
+        </a>
+        <!-- Instagram -->
+        <a href="#" class="social-link" aria-label="إنستغرام">
+          <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+            <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/>
+          </svg>
+        </a>
+        <!-- LinkedIn -->
+        <a href="#" class="social-link" aria-label="لينكدإن">
+          <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+            <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/>
+          </svg>
+        </a>
+      </div>
+    </div>
+
+    <!-- Platform column -->
+    <div class="footer-col">
+      <h4>المنصة</h4>
+      <div class="footer-links">
+        <a href="#features">المميزات</a>
+        <a href="#how">كيف يعمل</a>
+        <a href="#cta">الأسعار</a>
+        <a href="#">الجديد</a>
+      </div>
+    </div>
+
+    <!-- Company column -->
+    <div class="footer-col">
+      <h4>الشركة</h4>
+      <div class="footer-links">
+        <a href="#">من نحن</a>
+        <a href="#">المدونة</a>
+        <a href="#">التواصل</a>
+        <a href="#">الشراكات</a>
+      </div>
+    </div>
+
+    <!-- Support column -->
+    <div class="footer-col">
+      <h4>الدعم</h4>
+      <div class="footer-links">
+        <a href="#">مركز المساعدة</a>
+        <a href="#">الخصوصية</a>
+        <a href="#">الشروط والأحكام</a>
+        <a href="#">الإبلاغ عن مشكلة</a>
+      </div>
+    </div>
+
+  </div><!-- /.footer-inner -->
+
+  <div class="footer-bottom">
+    <p class="footer-copy">© 2025 ذاكرة. جميع الحقوق محفوظة.</p>
+    <div class="footer-bottom-links">
+      <a href="#">الخصوصية</a>
+      <a href="#">الشروط</a>
+      <a href="#">الكوكيز</a>
+    </div>
+  </div>
 </footer>
 
 </body>
